@@ -19,10 +19,10 @@ export function Footer({ onOpenModal }: FooterProps) {
               <span className="c-footer-brand-name">C-checker</span>
             </div>
             <p className="c-footer-brand-desc">
-              Hệ thống công nghệ đối soát và thẩm định tính nguyên bản văn bản tiếng Trung, kết hợp AI ngữ nghĩa MiniLM và các thuật toán cấu trúc chuỗi LCS &amp; N-gram vì sự liêm chính học thuật.
+              Công cụ hỗ trợ đối chiếu văn bản tiếng Trung và tìm nguồn công khai bằng MiniLM, LCS và N-gram. Kết quả dùng để tham khảo, không thay thế đánh giá học thuật.
             </p>
             <div className="c-footer-sub-note">
-              Phi thương mại · Hỗ trợ cộng đồng nghiên cứu tiếng Trung
+              Miễn phí sử dụng hiện tại · Hỗ trợ người học và nghiên cứu tiếng Trung
             </div>
           </div>
 
@@ -56,7 +56,7 @@ export function Footer({ onOpenModal }: FooterProps) {
                 <Link to="/kien-thuc/cach-trich-dan-tai-lieu-tieng-trung-theo-apa">Chuẩn trích dẫn APA 7 tiếng Trung</Link>
               </li>
               <li>
-                <Link to="/kien-thuc/cach-giam-ty-le-trung-lap-ma-khong-lam-sai-y">Kỹ thuật giảm tỷ lệ trùng lặp</Link>
+                <Link to="/kien-thuc/cach-giam-ty-le-trung-lap-ma-khong-lam-sai-y">Xử lý văn bản bị đánh dấu tương đồng</Link>
               </li>
               <li>
                 <Link to="/kien-thuc/cach-paraphrase-tieng-trung-dung-cach">Paraphrase câu tiếng Trung</Link>
@@ -65,10 +65,10 @@ export function Footer({ onOpenModal }: FooterProps) {
                 <Link to="/kien-thuc/checklist-kiem-tra-luan-van-tieng-trung-truoc-khi-nop">Bảng kiểm trước khi nộp luận văn</Link>
               </li>
               <li>
-                <Link to="/kien-thuc/bao-nhieu-phan-tram-trung-lap-thi-yen-tam">Ngưỡng tương đồng tham khảo</Link>
+                <Link to="/kien-thuc/bao-nhieu-phan-tram-trung-lap-thi-yen-tam">Cách đánh giá điểm tương đồng</Link>
               </li>
               <li>
-                <Link to="/kien-thuc" className="c-footer-more-link">Toàn bộ 22 chuyên đề học thuật →</Link>
+                <Link to="/kien-thuc" className="c-footer-more-link">Xem tất cả 22 bài hướng dẫn →</Link>
               </li>
             </ul>
           </div>

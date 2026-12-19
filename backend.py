@@ -295,7 +295,8 @@ def search_query(query: str, ddgs: DDGS) -> List[Dict]:
         if not results:
             results = list(ddgs.text(query, max_results=CONFIG["max_results_per_query"]))
     except Exception as e:
-        print(f"[!] Search error: {e}")
+        # Search exceptions may include the submitted query text.
+        print("[!] Search request failed.")
     SEARCH_CACHE[query] = results
     return results
 
@@ -604,10 +605,8 @@ def run_check(job_id: str, text: str):
                 sentence = sentence_span["text"]
                 JOBS[job_id]["progress"] = f"{idx}/{total}"
                 JOBS[job_id]["current_sentence"] = sentence[:80]
-                try:
-                    print(f"[job {job_id[:8]}] ({idx}/{total}) {sentence[:60]}")
-                except UnicodeEncodeError:
-                    print(f"[job {job_id[:8]}] ({idx}/{total}) [Chinese Text]")
+                # Do not write user-submitted document text to application logs.
+                print(f"[job {job_id[:8]}] Processing sentence {idx}/{total}")
                 results, max_lcs = analyze_sentence(sentence, ddgs)
                 for result in results:
                     result["sentence_index"] = idx - 1
@@ -624,9 +623,11 @@ def run_check(job_id: str, text: str):
                 max_sentence_score = max((r["final_score"] for r in results), default=max_lcs)
                 sentence_scores.append(max_sentence_score)
     except Exception as e:
+        is_guest = bool(JOBS[job_id].get("is_guest"))
+        error_message = "Không thể hoàn tất lượt thử. Vui lòng thử lại." if is_guest else str(e)
         JOBS[job_id]["status"] = "failed"
-        JOBS[job_id]["error"] = str(e)
-        fail_job(job_id, str(e))
+        JOBS[job_id]["error"] = error_message
+        fail_job(job_id, error_message)
         return
  
     runtime = round(time.time() - start, 2)
@@ -636,16 +637,16 @@ def run_check(job_id: str, text: str):
     # Tính avg_score dựa trên điểm thực tế của từng câu
     avg_score = sum(sentence_scores) / total if total > 0 else 0.0
  
-    # Logic kết luận nguy cơ đạo văn chuẩn hóa theo % trùng lặp toàn bài (avg_score)
+    # Nhãn phản ánh điểm tương đồng kỹ thuật, không kết luận hành vi đạo văn.
     if avg_score >= 0.20 or (avg_score >= 0.15 and max_score > 0.70):
         verdict = "HIGH"
-        verdict_text = "HIGH — Nguy cơ đạo văn cao"
+        verdict_text = "HIGH — Điểm tương đồng cao; cần kiểm tra nguồn"
     elif avg_score >= 0.10 or max_score >= 0.50:
         verdict = "MEDIUM"
-        verdict_text = "MEDIUM — Có dấu hiệu nghi ngờ"
+        verdict_text = "MEDIUM — Có kết quả cần xem lại"
     else:
         verdict = "LOW"
-        verdict_text = "LOW — Không phát hiện đạo văn rõ ràng"
+        verdict_text = "LOW — Không tìm thấy ứng viên vượt ngưỡng"
  
     JOBS[job_id].update({
         "status": "done",
@@ -672,8 +673,9 @@ def run_check(job_id: str, text: str):
             if k not in ("html_report", "report_items")
         }
         if JOBS[job_id].get("is_guest"):
-            # Không lưu toàn văn của lượt dùng thử khách vào result_json.
+            # Guest results stay in process memory only; persist no source text.
             res_json.pop("original_text", None)
+            res_json.pop("current_sentence", None)
         else:
             # Chỉ lưu metadata vị trí; nội dung nguồn đầy đủ đã nằm trong bảng
             # report_items. Cách này tránh nhân đôi snippet của tài liệu dài.
@@ -695,7 +697,9 @@ def run_check(job_id: str, text: str):
             max_score=JOBS[job_id]["max_score"],
             runtime=JOBS[job_id]["runtime"],
             result_json=res_json,
-            report_items=report_items
+            # report_items contains the submitted sentence, matched tokens and
+            # source snippets. Keep it only in memory for guest result delivery.
+            report_items=[] if JOBS[job_id].get("is_guest") else report_items
         )
 
 
@@ -952,6 +956,7 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "https://api.c-checker.io.vn",
         "https://c-checker.io.vn",
+        "https://www.c-checker.io.vn",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -1344,6 +1349,12 @@ def get_result(job_id: str, current_user: Optional[User] = Depends(get_current_u
     if not job:
         db_job = get_job_by_job_id(job_id)
         if db_job and db_job.status == "done" and db_job.result_json:
+            owner = get_user_by_id(db_job.user_id)
+            if owner and owner.username == "guest":
+                raise HTTPException(
+                    status_code=410,
+                    detail="Kết quả dùng thử không còn trong bộ nhớ máy chủ. Hãy chạy kiểm tra lại.",
+                )
             data = dict(db_job.result_json) if isinstance(db_job.result_json, dict) else json.loads(db_job.result_json)
             data["job_id"] = job_id
             items = get_report_items(db_job.id)

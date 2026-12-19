@@ -13,11 +13,11 @@ export function SimilarityThresholdArticle() {
 
         <header className="c-page-hero">
           <div className="c-page-hero-badge">Đọc tỷ lệ đúng cách</div>
-          <h1 className="c-page-title">Bao nhiêu % trùng lặp thì có thể yên tâm?</h1>
+          <h1 className="c-page-title">Cách đánh giá điểm tương đồng trước khi nộp bài</h1>
           <p className="c-page-subtitle">
             Không có một con số an toàn cho mọi tài liệu. Điều quan trọng là nội dung trùng ở đâu, đến từ nguồn nào và đã được trích dẫn đúng hay chưa.
           </p>
-          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 01/09/2026 · 8 phút đọc</div>
+          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 19/12/2026 · 8 phút đọc</div>
         </header>
 
         <div className="c-page-content c-article-content">
@@ -38,26 +38,25 @@ export function SimilarityThresholdArticle() {
           </section>
 
           <section>
-            <h2>2. Các khoảng tỷ lệ chỉ nên dùng để tham khảo</h2>
-            <p>Có thể dùng các khoảng dưới đây như tín hiệu ban đầu để quyết định mức độ cần rà soát, không phải kết luận đạo văn:</p>
-            <ul className="c-guide-list">
-              <li><strong>Dưới 15%:</strong> thường là mức tương đối thấp, nhưng vẫn cần mở các vị trí được đánh dấu và kiểm tra trích dẫn.</li>
-              <li><strong>Từ 15% đến 25%:</strong> nên xem kỹ nguồn và vị trí trùng; kết quả có thể đến từ trích dẫn hợp lệ hoặc nội dung cần viết lại.</li>
-              <li><strong>Trên 25% đến 30%:</strong> mức cần ưu tiên rà soát, đặc biệt nếu nhiều nội dung cốt lõi trùng với một nguồn.</li>
-              <li><strong>Trên 30%:</strong> rủi ro cao hơn và thường cần chỉnh sửa đáng kể, trừ khi phần tương đồng có lý do hợp lệ và được giải trình rõ.</li>
-            </ul>
+            <h2>2. Dùng ngưỡng do nơi nhận bài công bố</h2>
             <p>
-              Một nơi có thể yêu cầu dưới 10%, nơi khác có thể chấp nhận tỷ lệ cao hơn sau khi loại trừ tài liệu tham khảo và trích dẫn trực tiếp. Vì thế, các khoảng trên không phải tiêu chuẩn bắt buộc hay cam kết bài sẽ được chấp nhận.
+              C-checker không đưa ra một tỷ lệ “an toàn” áp dụng cho mọi bài viết. Trước khi nộp, hãy tra quy định hiện hành của trường, khoa, giảng viên hoặc tạp chí; nếu không rõ cách tính, hỏi đơn vị phụ trách thay vì dựa vào một con số truyền miệng.
             </p>
+            <ul className="c-guide-list">
+              <li>Kiểm tra ngưỡng áp dụng cho đúng loại tài liệu và ngành học.</li>
+              <li>Xác minh tài liệu tham khảo, trích dẫn trực tiếp, biểu mẫu hoặc thuật ngữ có được loại trừ hay không.</li>
+              <li>Hỏi cách hiểu điểm tổng, điểm theo nguồn và điểm từng đoạn trong hệ thống mà nơi nhận bài sử dụng.</li>
+              <li>Lưu văn bản quy định hoặc hướng dẫn chính thức để có căn cứ khi cần giải trình.</li>
+            </ul>
           </section>
 
           <section>
-            <h2>3. Hai bài cùng 20% có thể có rủi ro hoàn toàn khác nhau</h2>
+            <h2>3. Hai tài liệu cùng một điểm vẫn có thể cần cách xem xét khác nhau</h2>
             <ul className="c-guide-list">
               <li><strong>Vị trí trùng:</strong> trùng ở danh mục tài liệu tham khảo thường ít đáng lo hơn trùng trong phần phân tích, bàn luận hoặc kết luận.</li>
-              <li><strong>Mức độ tập trung:</strong> 20% đến từ một nguồn duy nhất đáng chú ý hơn 20% phân tán thành các cụm nhỏ trên nhiều nguồn.</li>
+              <li><strong>Mức độ tập trung:</strong> nhiều kết quả tập trung ở một nguồn cần được xem xét cùng ngữ cảnh và quy định áp dụng.</li>
               <li><strong>Tình trạng trích dẫn:</strong> đoạn có ngoặc kép và ghi nguồn đầy đủ khác về bản chất với đoạn sao chép không chú thích.</li>
-              <li><strong>Loại tương đồng:</strong> khớp nguyên văn dễ nhận biết; tương đồng ngữ nghĩa cao có thể cho thấy hai đoạn truyền đạt cùng ý dù câu chữ đã thay đổi.</li>
+              <li><strong>Loại tương đồng:</strong> khớp câu chữ và điểm gần nghĩa là tín hiệu kỹ thuật khác nhau; không kết luận được nguồn gốc hay tính hợp lệ của trích dẫn.</li>
             </ul>
             <p>
               C-checker đánh dấu vị trí và nguồn đối chiếu để hỗ trợ bước kiểm tra này. Tỷ lệ toàn bài là bản tóm tắt, còn quyết định sửa hay giữ một đoạn phải dựa trên ngữ cảnh cụ thể.
@@ -77,8 +76,8 @@ export function SimilarityThresholdArticle() {
           </section>
 
           <section>
-            <h2>5. Khi nào có thể tương đối yên tâm?</h2>
-            <p>Bạn có cơ sở để yên tâm hơn khi đồng thời đáp ứng các điều kiện sau:</p>
+            <h2>5. Những việc cần hoàn tất trước khi nộp bài</h2>
+            <p>Hãy rà soát các điểm sau theo quy định của nơi nhận bài:</p>
             <ul className="c-guide-list">
               <li>Tỷ lệ nằm trong yêu cầu chính thức của nơi nộp bài.</li>
               <li>Các cụm tương đồng đã được kiểm tra thủ công, không chỉ nhìn con số tổng.</li>
@@ -89,6 +88,11 @@ export function SimilarityThresholdArticle() {
             <p>
               Ngược lại, tỷ lệ thấp không bảo đảm an toàn nếu một đoạn quan trọng bị sao chép hoặc ý tưởng được diễn đạt lại mà không dẫn nguồn. Công cụ cũng có thể bỏ sót tài liệu nằm trong cơ sở dữ liệu đóng hoặc chưa được lập chỉ mục.
             </p>
+          </section>
+          <section>
+            <h2>Tài liệu tham khảo</h2>
+            <p>Các công cụ đối chiếu có cơ sở dữ liệu, bộ lọc và cách tính khác nhau. Nguồn dưới đây giải thích nguyên tắc chung cho Turnitin, không phải mô tả điểm số của C-checker.</p>
+            <ul className="c-guide-list"><li><a href="https://guides.turnitin.com/hc/en-us/articles/23713493434253-Understanding-the-similarity-score-for-students" target="_blank" rel="noreferrer">Turnitin Guides: Understanding the similarity score for students</a></li></ul>
           </section>
 
           <section>

@@ -17,7 +17,7 @@ export function ManageChineseReferencesArticle() {
           <p className="c-page-subtitle">
             Quy trình 5 bước quản lý nguồn tài liệu, phân biệt ba loại nội dung khi ghi chú và ứng dụng phần mềm quản lý trích dẫn để phòng ngừa đạo văn từ sớm.
           </p>
-          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 03/09/2026 · 8 phút đọc</div>
+          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 19/12/2026 · 8 phút đọc</div>
         </header>
 
         <div className="c-page-content c-article-content">
@@ -97,6 +97,14 @@ export function ManageChineseReferencesArticle() {
             <p>
               Xem thêm <Link to="/kien-thuc/checklist-kiem-tra-luan-van-tieng-trung-truoc-khi-nop">Checklist kiểm tra luận văn tiếng Trung trước khi nộp</Link> để rà soát toàn diện.
             </p>
+          </section>
+          <section>
+            <h2>Tài liệu tham khảo</h2>
+            <p>Tính năng và cách dùng phần mềm có thể thay đổi theo phiên bản; kiểm tra hướng dẫn chính thức và yêu cầu của nơi nộp bài.</p>
+            <ul className="c-guide-list">
+              <li><a href="https://www.zotero.org/support/quick_start_guide" target="_blank" rel="noreferrer">Zotero Documentation: The Basics</a></li>
+              <li><a href="https://www.zotero.org/support/word_processor_integration" target="_blank" rel="noreferrer">Zotero Documentation: Word Processor Plugins</a></li>
+            </ul>
           </section>
         </div>
       </div>

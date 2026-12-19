@@ -24,23 +24,23 @@ const WALKTHROUGH_STEPS: WalkthroughStep[] = [
     label: 'Nhập văn bản & Đoạn mẫu',
     tag: 'BƯỚC 2 · NHẬP LIỆU',
     title: 'Dán chữ Hán hoặc nạp nhanh đoạn mẫu',
-    desc: 'Hỗ trợ cả Giản thể và Phồn thể (tối đa 300 ký tự cho khách), tự động đếm ký tự trước khi quét.',
+    desc: 'Có thể nhập ký tự Giản thể hoặc Phồn thể (tối đa 300 ký tự cho khách). C-checker không tự chuyển đổi hai hệ chữ; khác biệt ký tự có thể ảnh hưởng điểm so khớp.',
     tab: 'input',
   },
   {
     id: 3,
     label: 'Đăng nhập & Tải tệp DOCX/PDF',
-    tag: 'BƯỚC 3 · TẢI TỆP LỚN',
-    title: 'Phân tích toàn văn luận văn qua Google OAuth',
-    desc: 'Đăng nhập Google để mở khóa tải tệp .docx, .pdf, .txt và lưu lịch sử đối soát cá nhân.',
+    tag: 'BƯỚC 3 · TẢI TỆP',
+    title: 'Tải tài liệu sau khi đăng nhập',
+    desc: 'Đăng nhập Google để tải tệp .docx, .pdf hoặc .txt và xem báo cáo trong lịch sử tài khoản.',
     tab: 'upload',
   },
   {
     id: 4,
-    label: 'Theo dõi AI phân tích ngầm',
+    label: 'Theo dõi tiến trình xử lý',
     tag: 'BƯỚC 4 · XỬ LÝ AI',
-    title: 'Bóc tách câu với MiniLM, LCS & N-gram',
-    desc: 'Hệ thống hiển thị % tiến độ theo thời gian thực và cho phép thu nhỏ để làm việc khác.',
+    title: 'Theo dõi tiến trình từng câu',
+    desc: 'Giao diện nhận cập nhật trạng thái xử lý qua SSE; thời gian hoàn tất thay đổi theo số câu và nguồn tìm được.',
     tab: 'progress',
   },
   {
@@ -95,10 +95,10 @@ export function VisualGuideArticle() {
             Hướng dẫn sử dụng C-checker chi tiết từ A-Z (Kèm hình ảnh &amp; Minh họa tương tác)
           </h1>
           <p className="c-page-subtitle">
-            Cẩm nang thao tác trực quan từng bước: từ nạp tài liệu tiếng Trung, theo dõi tiến trình bóc tách ngữ nghĩa AI thời gian thực cho đến cách đọc hiểu và đối soát từng câu trong báo cáo tương đồng.
+            Cẩm nang thao tác trực quan từng bước: nhập văn bản hoặc tải tệp, theo dõi trạng thái xử lý và đọc các đoạn tương đồng cùng nguồn để tự kiểm tra.
           </p>
           <div className="c-article-byline">
-            Ban Học thuật C-checker · Cập nhật tháng 11/2026 · 10 phút đọc · Minh họa giao diện từng bước
+            Ban biên tập C-checker · Cập nhật 19/12/2026 · 10 phút đọc · Minh họa giao diện từng bước
           </div>
         </header>
 
@@ -142,6 +142,9 @@ export function VisualGuideArticle() {
         </nav>
 
         <div className="c-page-content c-article-content">
+          <div className="c-article-note">
+            <strong>Về phần minh họa:</strong> Các điểm số, tên tệp và tiến trình mẫu trong bài là dữ liệu mô phỏng, không phải báo cáo hoặc nguồn kiểm tra thực tế.
+          </div>
 
           {/* ═══════════════════════════════════════════════════════════════
               KHUNG MINH HỌA TƯƠNG TÁC TỪNG BƯỚC (INTERACTIVE WALKTHROUGH)
@@ -317,7 +320,7 @@ export function VisualGuideArticle() {
               </div>
 
               <p>
-                Nếu bạn vừa viết xong một đoạn diễn giải (paraphrase), một định nghĩa học thuật hoặc trích dẫn ngắn trong khóa luận và muốn xem ngay độ an toàn, tính năng <strong>Khảo nghiệm nhanh</strong> tại trang chủ là lựa chọn nhanh nhất: <em>không cần đăng ký, không mất phí và cho kết quả sau vài chục giây</em>.
+                Nếu bạn muốn rà soát một đoạn văn ngắn, tính năng <strong>Khảo nghiệm nhanh</strong> tại trang chủ cho phép nhập văn bản mà không cần đăng nhập, tối đa 300 ký tự. Thời gian xử lý thay đổi theo độ dài văn bản, phản hồi của dịch vụ tìm kiếm và các trang nguồn.
               </p>
 
               <div className="c-instruction-steps">
@@ -330,7 +333,7 @@ export function VisualGuideArticle() {
                 <div className="c-inst-step">
                   <div className="c-inst-index">2</div>
                   <div className="c-inst-text">
-                    <strong>Dán văn bản hoặc bấm "Thử đoạn mẫu":</strong> Dán đoạn chữ Hán cần kiểm tra (hỗ trợ cả chữ Giản thể lẫn Phồn thể). Nếu bạn lần đầu trải nghiệm, bấm nút <em>"Thử đoạn mẫu 1"</em> hoặc <em>"Thử đoạn mẫu 2"</em> để nạp văn bản đối chứng thực tế.
+                    <strong>Dán văn bản hoặc bấm "Thử đoạn mẫu":</strong> Bạn có thể nhập chữ Hán Giản thể hoặc Phồn thể. C-checker không tự chuyển đổi hai hệ chữ; khác biệt ký tự có thể ảnh hưởng phép so khớp. Các đoạn mẫu chỉ minh họa thao tác, không phải nguồn đối chứng đã xác minh.
                   </div>
                 </div>
                 <div className="c-inst-step">
@@ -404,12 +407,12 @@ export function VisualGuideArticle() {
                 <div className="c-step-number">02</div>
                 <div>
                   <span className="c-step-sub">QUY MÔ TOÀN BÀI</span>
-                  <h2 className="c-step-title">Tải tệp văn bản lớn: Luận văn, Khóa luận, Bài báo (.docx, .pdf, .txt)</h2>
+            <h2 className="c-step-title">Tải tệp .docx, .pdf hoặc .txt sau khi đăng nhập</h2>
                 </div>
               </div>
 
               <p>
-                Đối với các bài tiểu luận cuối kỳ từ 5.000 đến 15.000 chữ hoặc luận văn thạc sĩ hoàn chỉnh, bạn cần chuyển sang tab <strong>"Tải tệp văn bản"</strong>. Tính năng này yêu cầu đăng nhập bằng Google để hệ thống cấp quyền xử lý tệp lớn và lưu kết quả vào lịch sử cá nhân của bạn.
+                Nếu muốn gửi tệp thay vì dán văn bản, hãy đăng nhập bằng Google rồi chọn tab <strong>"Tải tệp văn bản"</strong>. C-checker hỗ trợ các định dạng <code>.docx</code>, <code>.pdf</code> và <code>.txt</code>; báo cáo của tài khoản được lưu trong lịch sử. Thời gian xử lý thay đổi theo số câu và nguồn có thể truy cập.
               </p>
 
               <div className="c-feature-cards-grid">
@@ -440,7 +443,7 @@ export function VisualGuideArticle() {
                 </div>
                 <div className="c-mockup-body">
                   <div className="c-mockup-user-bar">
-                    <span className="c-mockup-user-email">👤 nguyenvana@hust.edu.vn</span>
+                    <span className="c-mockup-user-email">👤 student@example.com</span>
                     <span className="c-mockup-user-badge">ĐÃ LIÊN KẾT GOOGLE</span>
                   </div>
 
@@ -488,7 +491,7 @@ export function VisualGuideArticle() {
           )}
 
           {/* ═══════════════════════════════════════════════════════════════
-              BƯỚC 3: THEO DÕI TIẾN TRÌNH PHÂN TÍCH AI REAL-TIME
+              BƯỚC 3: THEO DÕI CẬP NHẬT TIẾN TRÌNH XỬ LÝ
           ═══════════════════════════════════════════════════════════════ */}
           {(activeStepTab === 'all' || activeStepTab === 'progress') && (
             <section className="c-guide-step-section">
@@ -496,24 +499,24 @@ export function VisualGuideArticle() {
                 <div className="c-step-number">03</div>
                 <div>
                   <span className="c-step-sub">XỬ LÝ DỮ LIỆU</span>
-                  <h2 className="c-step-title">Theo dõi tiến trình phân tích ngầm thời gian thực (SSE Stream)</h2>
+                  <h2 className="c-step-title">Theo dõi cập nhật trạng thái xử lý (SSE)</h2>
                 </div>
               </div>
 
               <p>
-                Khác với các công cụ kiểm tra thông thường bắt bạn phải treo máy, C-checker ứng dụng công nghệ <strong>Server-Sent Events (SSE)</strong> kết hợp mô hình AI nhúng vector đa ngữ <code>MiniLM</code>. Hệ thống sẽ phân tích song song từng câu và cập nhật trực tiếp tiến trình theo thời gian thực.
+                C-checker dùng <strong>Server-Sent Events (SSE)</strong> để gửi cập nhật trạng thái cho giao diện. Backend xử lý các đoạn văn lần lượt; điểm ngữ nghĩa của ứng viên dùng mô hình <code>paraphrase-multilingual-MiniLM-L12-v2</code> cùng các phép so khớp chuỗi. Vì vậy thời gian hoàn tất thay đổi theo số đoạn và kết quả tìm kiếm.
               </p>
 
               <div className="c-timeline-flow">
                 <div className="c-flow-step">
                   <div className="c-flow-bullet">1</div>
                   <h4>Bóc tách câu &amp; Tiền xử lý</h4>
-                  <p>Văn bản được tách theo các dấu câu tiếng Trung (<code>。？！；</code>) và gom cụm tối ưu 80-120 ký tự.</p>
+                  <p>Văn bản được tách theo một số dấu câu tiếng Trung và chia khối tối đa khoảng 120 ký tự; câu ngắn hơn 8 ký tự có thể bị bỏ qua.</p>
                 </div>
                 <div className="c-flow-step">
                   <div className="c-flow-bullet">2</div>
-                  <h4>Truy vấn nguồn học thuật</h4>
-                  <p>Hệ thống tự động phát sinh từ khóa trích lọc và gửi truy vấn tìm kiếm tới các nguồn tài liệu mở trực tuyến.</p>
+                  <h4>Tìm trang nguồn công khai</h4>
+                  <p>Hệ thống tạo truy vấn từ văn bản và gửi tới dịch vụ tìm kiếm web, sau đó tải một số trang ứng viên có thể truy cập. Trang không công khai, bị chặn hoặc chưa được lập chỉ mục có thể không xuất hiện.</p>
                 </div>
                 <div className="c-flow-step">
                   <div className="c-flow-bullet">3</div>
@@ -595,30 +598,30 @@ export function VisualGuideArticle() {
                 <div className="c-color-rule-card c-color-rule-card--red">
                   <div className="c-rule-header">
                     <span className="c-color-dot red" />
-                    <strong>Đỏ: Trùng lặp cao (&gt; 70%)</strong>
+                    <strong>Đỏ: Điểm Final từ 70%</strong>
                   </div>
                   <p>
-                    Câu gần như sao chép nguyên văn cấu trúc câu hoặc trật tự từ vựng. <strong>Giải pháp:</strong> Nếu là trích dẫn, bắt buộc đưa vào dấu ngoặc kép và ghi rõ số trang. Nếu là diễn giải, cần viết lại hoàn toàn.
+                    Điểm tổng hợp của ứng viên cao. Hãy mở nguồn, xem câu chữ và ngữ cảnh. Với trích dẫn nguyên văn, ghi nguồn và vị trí theo quy định áp dụng; với diễn giải, vẫn cần dẫn nguồn nếu dựa trên ý của người khác.
                   </p>
                 </div>
 
                 <div className="c-color-rule-card c-color-rule-card--yellow">
                   <div className="c-rule-header">
                     <span className="c-color-dot yellow" />
-                    <strong>Vàng: Tương đồng ngữ nghĩa (40% - 70%)</strong>
+                    <strong>Vàng: Điểm Final từ 45% đến dưới 70%</strong>
                   </div>
                   <p>
-                    Câu đã được đổi từ nhưng cấu trúc lập luận vẫn còn bám rất sát nguồn gốc. <strong>Giải pháp:</strong> Bổ sung trích dẫn nguồn gián tiếp (in-text citation) hoặc tái cấu trúc đoạn văn theo góc nhìn riêng.
+                    Có tín hiệu tương đồng cần kiểm tra. Điểm Final không cho biết đó là paraphrase hay trùng chủ đề; hãy mở nguồn, xác minh ngữ cảnh và bổ sung trích dẫn nếu bạn dựa trên ý của nguồn.
                   </p>
                 </div>
 
                 <div className="c-color-rule-card c-color-rule-card--green">
                   <div className="c-rule-header">
                     <span className="c-color-dot green" />
-                    <strong>Xanh lục: Độc lập (&lt; 40%)</strong>
+                    <strong>Xanh lục: Điểm Final dưới 45%</strong>
                   </div>
                   <p>
-                    Đoạn văn có mức độ nguyên bản cao, cấu trúc độc lập hoặc chứa các phân tích sáng tạo của chính bạn.
+                    Ứng viên có điểm thấp hơn ngưỡng màu; điều này không chứng minh văn bản nguyên bản hoặc mọi nguồn đã được tìm thấy.
                   </p>
                 </div>
               </div>
@@ -700,7 +703,7 @@ export function VisualGuideArticle() {
               </div>
 
               <div className="c-article-note">
-                <strong>Quy tắc vàng hiệu đính:</strong> Khi phát hiện câu có chỉ số Semantic cao (&gt; 80%) nhưng LCS thấp, điều đó chứng tỏ bạn đã diễn giải đúng ý nhưng tư tưởng lập luận vẫn thuộc về tác giả gốc. Lúc này, điều bạn cần làm không phải là cố gắng tráo đổi từ đồng nghĩa, mà là <strong>bổ sung tên tác giả và năm xuất bản vào cuối câu</strong>.
+                <strong>Cách đọc thận trọng:</strong> Semantic cao trong khi LCS thấp có thể xuất hiện ở câu diễn đạt gần nghĩa hoặc chỉ cùng chủ đề; mẫu điểm này không xác định nguồn gốc của ý tưởng. Hãy mở nguồn và đối chiếu. Nếu sử dụng ý của nguồn, hãy dẫn nguồn theo quy định nơi nộp bài; không cố thay từ chỉ để hạ điểm.
               </div>
             </section>
           )}
@@ -718,7 +721,7 @@ export function VisualGuideArticle() {
             </div>
 
             <p>
-              Sau khi đã rà soát và chỉnh sửa bản thảo, bạn có thể chạy lại lượt kiểm tra lần 2 để đảm bảo tỷ lệ tương đồng toàn bài về mức an toàn theo yêu cầu của trường hoặc tạp chí nghiên cứu.
+              Sau khi đã rà soát và chỉnh sửa bản thảo, bạn có thể chạy lại lượt kiểm tra. Không có một tỷ lệ chung đảm bảo bài viết đạt yêu cầu; hãy đối chiếu từng nguồn và quy định của trường hoặc tạp chí.
             </p>
 
             <div className="c-guide-resource-grid">

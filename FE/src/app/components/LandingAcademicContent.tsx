@@ -3,21 +3,18 @@ import { Link } from 'react-router';
 
 export function LandingAcademicContent() {
   return (
-    <section className="c-academic-landing" aria-label="Khảo chứng học thuật và công nghệ C-checker">
+    <section className="c-academic-landing" aria-label="Đối chiếu văn bản và thông tin về C-checker">
       {/* ── 1. Hero Summary & Academic Principles ── */}
       <div className="c-academic-hero">
         <div className="c-seal-mark">
           <span className="c-seal-text">考证</span>
-          <span className="c-seal-sub">KIỂM CHỨNG HỌC THUẬT TIẾNG TRUNG</span>
+          <span className="c-seal-sub">ĐỐI CHIẾU VĂN BẢN TIẾNG TRUNG</span>
         </div>
         <h2 className="c-academic-hero-title">
-          Hệ thống đối soát văn bản &amp; thẩm định tính nguyên bản chữ Hán
+          Công cụ đối chiếu văn bản tiếng Trung và tìm nguồn công khai
         </h2>
         <p className="c-academic-hero-lead">
-          Được xây dựng chuyên biệt cho hệ thống chữ tượng hình, C-checker kết hợp mô hình không gian ngữ nghĩa 
-          <strong> MiniLM</strong> cùng các thuật toán đối chiếu chuỗi con chung dài nhất 
-          <strong> (LCS)</strong> và <strong>N-gram</strong>. Nền tảng hỗ trợ sinh viên, giảng viên và các nhà nghiên cứu 
-          nhận diện chuẩn xác mức độ tương đồng, bảo vệ sự liêm chính học thuật trong các công trình Hán học.
+          C-checker tìm một số trang web công khai có thể đối chiếu với văn bản, rồi xếp hạng mức độ giống nhau bằng token, LCS, N-gram và mô hình ngữ nghĩa MiniLM. Báo cáo giúp người viết xác định đoạn cần xem lại; kết quả có thể bỏ sót nguồn hoặc đánh dấu nhầm và không tự kết luận đạo văn.
         </p>
 
         {/* 4 Core Pillars - Minimalist & Scholarly */}
@@ -25,9 +22,9 @@ export function LandingAcademicContent() {
           <div className="c-pillar-item">
             <div className="c-pillar-number">I</div>
             <div className="c-pillar-content">
-              <h3 className="c-pillar-title">Ngữ nghĩa Đa tầng</h3>
+              <h3 className="c-pillar-title">Tìm nguồn công khai</h3>
               <p className="c-pillar-desc">
-                Nhận dạng câu đồng nghĩa, biến đổi cấu trúc ngữ pháp và paraphrase tinh vi bằng mạng Transformer.
+                Truy vấn web theo các cụm từ trong văn bản và tải một số trang ứng viên để đối chiếu; nguồn riêng tư hoặc không được lập chỉ mục có thể không xuất hiện.
               </p>
             </div>
           </div>
@@ -35,9 +32,9 @@ export function LandingAcademicContent() {
           <div className="c-pillar-item">
             <div className="c-pillar-number">II</div>
             <div className="c-pillar-content">
-              <h3 className="c-pillar-title">Giản thể &amp; Phồn thể</h3>
+              <h3 className="c-pillar-title">So khớp token</h3>
               <p className="c-pillar-desc">
-                Xử lý đồng nhất văn bản chữ Hán giản thể (简体) và phồn thể (繁體) theo mạch ngữ cảnh học thuật.
+                Jieba phân đoạn văn bản tiếng Trung để so sánh LCS và các cụm token bigram/trigram. Kết quả phụ thuộc vào cách phân đoạn.
               </p>
             </div>
           </div>
@@ -45,9 +42,9 @@ export function LandingAcademicContent() {
           <div className="c-pillar-item">
             <div className="c-pillar-number">III</div>
             <div className="c-pillar-content">
-              <h3 className="c-pillar-title">Quy chuẩn APA 7</h3>
+              <h3 className="c-pillar-title">Điểm tương đồng tham khảo</h3>
               <p className="c-pillar-desc">
-                Phân định rành mạch giữa trích dẫn học thuật hợp quy và hiện tượng sao chép văn bản nguyên văn.
+                Báo cáo không kiểm tra APA và không biết đoạn trùng đã được trích dẫn hợp lệ hay chưa; người dùng cần tự mở nguồn để đánh giá.
               </p>
             </div>
           </div>
@@ -55,9 +52,9 @@ export function LandingAcademicContent() {
           <div className="c-pillar-item">
             <div className="c-pillar-number">IV</div>
             <div className="c-pillar-content">
-              <h3 className="c-pillar-title">Bảo mật Tác quyền</h3>
+              <h3 className="c-pillar-title">Lưu trữ và quyền riêng tư</h3>
               <p className="c-pillar-desc">
-                Không lưu trữ dữ liệu văn bản dùng thử. Tôn trọng tuyệt đối quyền bảo mật bản thảo của người viết.
+                Lượt thử mới của khách không ghi nội dung vào cơ sở dữ liệu; kết quả tạm chỉ có trong bộ nhớ máy chủ. Lịch sử của tài khoản đăng nhập được lưu để xem lại.
               </p>
             </div>
           </div>
@@ -90,7 +87,7 @@ export function LandingAcademicContent() {
               <h3 className="c-node-title">Đối soát chuỗi LCS &amp; N-gram</h3>
             </div>
             <p className="c-node-desc">
-              Thuật toán LCS nhận diện các cụm ký tự liền kề trùng khớp, kết hợp 3-gram/4-gram phát hiện sự đảo trật tự cụm từ.
+              LCS tìm dãy token chung theo thứ tự. N-gram tính điểm cho cả cặp và bộ ba token liên tiếp, rồi dùng điểm cao hơn. Các điểm số hỗ trợ rà soát, không tự kết luận đạo văn.
             </p>
           </div>
 
@@ -121,7 +118,7 @@ export function LandingAcademicContent() {
         <div className="c-section-header">
           <h2 className="c-section-title">Đặc tính kỹ thuật chuyên biệt cho chữ Hán</h2>
           <p className="c-section-subtitle">
-            Khác biệt cơ bản giữa công cụ đối soát tối ưu tiếng Trung và các giải pháp kiểm tra văn bản chữ cái Alphabet thông thường.
+            Các thành phần C-checker dùng để tìm nguồn công khai, đo mức độ tương đồng và giúp người dùng tự kiểm tra ngữ cảnh.
           </p>
         </div>
 
@@ -130,41 +127,36 @@ export function LandingAcademicContent() {
             <thead>
               <tr>
                 <th scope="col">Tiêu chí đối chiếu</th>
-                <th scope="col">Công cụ tìm kiếm thông thường</th>
-                <th scope="col">Phần mềm kiểm tra tiếng Anh</th>
-                <th scope="col" className="c-col-seal">C-checker (Tối ưu Hán ngữ)</th>
+                <th scope="col">Thành phần</th>
+                <th scope="col">Vai trò</th>
+                <th scope="col" className="c-col-seal">Giới hạn cần biết</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="c-table-criteria"><strong>Phân đoạn ranh giới từ Hán tự</strong></td>
-                <td>Khớp chuỗi từ khóa rời rạc</td>
-                <td>Gặp lỗi token hóa chữ tượng hình CJK</td>
-                <td className="c-col-seal">Phân tích theo câu &amp; cấu trúc Hán tự chuyên sâu</td>
+                <td className="c-table-criteria"><strong>Tìm nguồn công khai</strong></td>
+                <td>DDGS truy vấn web và lấy một số trang ứng viên</td>
+                <td className="c-col-seal">Không bao phủ nguồn bị chặn, riêng tư hoặc chưa được lập chỉ mục</td>
               </tr>
               <tr>
-                <td className="c-table-criteria"><strong>Nhận diện câu diễn đạt lại (Paraphrase)</strong></td>
-                <td>Không hỗ trợ</td>
-                <td>Chỉ chính xác với tiếng Anh</td>
-                <td className="c-col-seal">Mô hình nơ-ron Transformer MiniLM đa ngữ</td>
+                <td className="c-table-criteria"><strong>So khớp câu chữ</strong></td>
+                <td>LCS và N-gram 2/3 token so sánh token</td>
+                <td className="c-col-seal">Có thể tăng điểm với thuật ngữ hoặc cụm từ phổ biến</td>
               </tr>
               <tr>
-                <td className="c-table-criteria"><strong>Bóc tách từng câu &amp; Nguồn gốc</strong></td>
-                <td>Dẫn liên kết website chung</td>
-                <td>Đánh dấu theo khối văn bản lớn</td>
-                <td className="c-col-seal">Bóc tách chi tiết từng câu kèm nguồn đối chiếu</td>
+                <td className="c-table-criteria"><strong>So khớp ngữ nghĩa</strong></td>
+                <td>Mô hình đa ngữ MiniLM ước lượng độ gần giữa hai câu</td>
+                <td className="c-col-seal">Điểm gần nghĩa không tự chứng minh đạo văn</td>
               </tr>
               <tr>
-                <td className="c-table-criteria"><strong>Tương thích Giản thể &amp; Phồn thể</strong></td>
-                <td>Yêu cầu đúng tuyệt đối ký tự</td>
-                <td>Không hỗ trợ liên thông hệ chữ</td>
-                <td className="c-col-seal">Liên kết ngữ nghĩa giữa hai hệ chữ Hán</td>
+                <td className="c-table-criteria"><strong>Báo cáo theo câu</strong></td>
+                <td>Hiển thị điểm và trang nguồn để người dùng rà soát</td>
+                <td className="c-col-seal">Người dùng cần tự kiểm tra trích dẫn và ngữ cảnh</td>
               </tr>
               <tr>
-                <td className="c-table-criteria"><strong>Chính sách tiếp cận học thuật</strong></td>
-                <td>Miễn phí nhưng hạn chế tính năng</td>
-                <td>Thu phí giấy phép đắt đỏ theo tháng</td>
-                <td className="c-col-seal">Hỗ trợ miễn phí vì cộng đồng nghiên cứu</td>
+                <td className="c-table-criteria"><strong>Lượt thử của khách</strong></td>
+                <td>Tối đa 300 ký tự, không cần đăng nhập</td>
+                <td className="c-col-seal">Kết quả chỉ có trong bộ nhớ của tiến trình xử lý</td>
               </tr>
             </tbody>
           </table>
@@ -176,7 +168,7 @@ export function LandingAcademicContent() {
         <div className="c-section-header">
           <h2 className="c-section-title">Phạm vi ứng dụng trong nghiên cứu &amp; đào tạo</h2>
           <p className="c-section-subtitle">
-            Cung cấp công cụ chuẩn mực cho các cấp bậc đào tạo và nghiên cứu học thuật Hán văn.
+            Cung cấp công cụ tham khảo để người học và nhà nghiên cứu tự rà soát văn bản Hán ngữ.
           </p>
         </div>
 
@@ -190,8 +182,8 @@ export function LandingAcademicContent() {
             </p>
             <ul className="c-usecase-list">
               <li>Rà soát chương Tổng quan tư liệu &amp; Cơ sở lý luận</li>
-              <li>Kiểm chứng độ chính xác các đoạn trích dẫn ngữ liệu</li>
-              <li>Bảo đảm tỷ lệ tương đồng trong ngưỡng quy định của cơ sở đào tạo</li>
+              <li>Mở nguồn công khai được tìm thấy để tự kiểm tra trích dẫn ngữ liệu</li>
+              <li>Đối chiếu điểm tương đồng tham khảo với quy định của cơ sở đào tạo</li>
             </ul>
           </div>
 
@@ -199,13 +191,12 @@ export function LandingAcademicContent() {
             <div className="c-usecase-role">Tác giả &amp; Nhà nghiên cứu</div>
             <h3 className="c-usecase-title">Bài báo khoa học &amp; Đề tài NCKH</h3>
             <p className="c-usecase-text">
-              Giúp tác giả thẩm định tính nguyên bản của bản thảo trước khi gửi phản biện tại các tạp chí khoa học chuyên ngành 
-              hoặc hội thảo quốc tế.
+              Hỗ trợ tác giả rà soát một số đoạn tương đồng và mở nguồn công khai để tự xem lại bản thảo trước khi gửi đi.
             </p>
             <ul className="c-usecase-list">
-              <li>Đối soát nguồn sơ cấp (Primary) và nguồn thứ cấp (Secondary)</li>
-              <li>Chuẩn hóa trích dẫn theo định dạng APA 7 / MLA</li>
-              <li>Khẳng định tính độc lập của luận cứ và kết quả phân tích</li>
+              <li>Kiểm tra một số nguồn công khai có thể đối chiếu</li>
+              <li>Tra cứu hướng dẫn APA 7 cho nguồn tiếng Trung và làm theo yêu cầu nơi nộp bài</li>
+              <li>Tự đánh giá tính độc lập của luận cứ sau khi xem nguồn và ngữ cảnh</li>
             </ul>
           </div>
 
@@ -213,12 +204,12 @@ export function LandingAcademicContent() {
             <div className="c-usecase-role">Biên phiên dịch học thuật</div>
             <h3 className="c-usecase-title">Dịch thuật &amp; Đối chiếu ngữ liệu Hán - Việt</h3>
             <p className="c-usecase-text">
-              Hỗ trợ dịch giả kiểm soát mức độ trùng lặp giữa bản dịch mới và các công trình dịch thuật song ngữ đã công bố.
+              Hỗ trợ dịch giả đối chiếu một số đoạn trong bản dịch với nguồn công khai được tìm thấy.
             </p>
             <ul className="c-usecase-list">
               <li>Tránh trùng lặp diễn đạt vô thức với các bản dịch tiền nhiệm</li>
               <li>Chuẩn hóa thuật ngữ chuyên ngành Hán - Việt</li>
-              <li>Bảo toàn văn phong học thuật chuẩn mực</li>
+              <li>Tự kiểm tra cách dùng thuật ngữ theo ngữ cảnh</li>
             </ul>
           </div>
         </div>
@@ -238,11 +229,11 @@ export function LandingAcademicContent() {
             <span className="c-article-category">PHƯƠNG PHÁP VIẾT</span>
             <h3 className="c-article-title">
               <Link to="/kien-thuc/cach-giam-ty-le-trung-lap-ma-khong-lam-sai-y">
-                Cách giảm tỷ lệ trùng lặp mà không làm sai ý bài viết
+                Cách xử lý văn bản bị đánh dấu tương đồng có trách nhiệm
               </Link>
             </h3>
             <p className="c-article-excerpt">
-              Quy trình 4 bước xử lý đoạn văn bị trùng lặp, kỹ thuật biến đổi cấu trúc câu tiếng Trung học thuật an toàn và nhận diện cạm bẫy lách máy cần tránh.
+              Cách mở nguồn, kiểm tra trích dẫn và sửa văn bản theo quy định học thuật thay vì chỉ tìm cách hạ điểm.
             </p>
             <div className="c-article-footer">
               <Link to="/kien-thuc/cach-giam-ty-le-trung-lap-ma-khong-lam-sai-y" className="c-article-link">
@@ -272,11 +263,11 @@ export function LandingAcademicContent() {
             <span className="c-article-category">NGƯỠNG ĐÁNH GIÁ</span>
             <h3 className="c-article-title">
               <Link to="/kien-thuc/bao-nhieu-phan-tram-trung-lap-thi-yen-tam">
-                Bao nhiêu % trùng lặp thì có thể yên tâm nộp bài?
+                Cách đánh giá điểm tương đồng trước khi nộp bài
               </Link>
             </h3>
             <p className="c-article-excerpt">
-              Tìm hiểu các mốc tỷ lệ tương đồng tham khảo tại các cơ sở đào tạo, cách phân biệt trùng lặp kỹ thuật và đạo văn thực chất trước hội đồng.
+              Cách dùng quy định của nơi nhận bài, nguồn đối chiếu và ngữ cảnh để rà soát điểm tương đồng.
             </p>
             <div className="c-article-footer">
               <Link to="/kien-thuc/bao-nhieu-phan-tram-trung-lap-thi-yen-tam" className="c-article-link">
@@ -339,7 +330,7 @@ export function LandingAcademicContent() {
 
         <div className="c-section-cta">
           <Link to="/kien-thuc" className="c-btn-scholarly">
-            Xem toàn bộ 21 chuyên đề học thuật tiếng Trung →
+            Xem toàn bộ 22 bài hướng dẫn tiếng Trung →
           </Link>
         </div>
       </div>
@@ -360,9 +351,9 @@ export function LandingAcademicContent() {
             </h3>
             <div className="c-faq-answer">
               <p>
-                Điểm tương đồng là một chỉ số tính toán khách quan phản ánh tỷ lệ phần trăm ký tự hoặc cấu trúc câu trùng khớp với dữ liệu đối chứng. 
+                Điểm tương đồng của C-checker là điểm tổng hợp từ các phép so khớp theo câu, không phải tỷ lệ phần trăm ký tự hay phần trăm bài viết sao chép.
                 Đạo văn là kết luận mang tính học thuật về việc có hay không hành vi sử dụng tư tưởng hoặc câu chữ của người khác mà không dẫn nguồn hợp lệ. 
-                Một bài viết có tỷ lệ tương đồng 15% nhưng toàn bộ là trích dẫn đúng chuẩn APA thì hoàn toàn liêm chính về mặt học thuật.
+                Điểm tương đồng không cho biết một đoạn đã được trích dẫn đúng hay chưa. Người đọc cần mở nguồn, kiểm tra ngữ cảnh, dấu trích dẫn và quy định của cơ sở đào tạo; không có một tỷ lệ đơn lẻ nào tự xác nhận bài viết liêm chính.
               </p>
             </div>
           </div>
@@ -373,9 +364,7 @@ export function LandingAcademicContent() {
             </h3>
             <div className="c-faq-answer">
               <p>
-                Tiếng Trung là chữ tượng hình khối vuông (方块字), không sử dụng khoảng trắng phân cách từ. Do đó, các công cụ quét chuỗi đơn giản 
-                sẽ thất bại trong việc phân định ranh giới từ và nhận diện thành ngữ, quán dụng ngữ. C-checker xử lý kết hợp cả cấp độ câu học thuật, 
-                đoạn ngữ nghĩa và đối chiếu linh hoạt giữa Giản thể và Phồn thể.
+                Tiếng Trung thường không dùng khoảng trắng để phân cách từ, nên phân đoạn token ảnh hưởng đến phép so khớp. C-checker dùng Jieba, tìm kiếm web, LCS, N-gram và MiniLM để xếp hạng một số trang ứng viên. Hệ thống không tự chuyển đổi Giản thể và Phồn thể; khác biệt ký tự có thể làm giảm điểm so khớp câu chữ.
               </p>
             </div>
           </div>
@@ -390,9 +379,9 @@ export function LandingAcademicContent() {
               </p>
               <ul>
                 <li><strong>MiniLM Semantic Embedding:</strong> Đo lường sự tương đồng về mặt ý niệm qua mô hình mạng nơ-ron Transformer.</li>
-                <li><strong>LCS (Longest Common Subsequence):</strong> Bắt chuỗi ký tự chung dài nhất, hiệu quả ngay cả khi bị chèn hư từ.</li>
-                <li><strong>N-gram Overlap:</strong> Đo lường mức độ bao phủ cụm ký tự liền kề.</li>
-                <li><strong>Contiguous Match:</strong> Phát hiện các trường hợp sao chép nguyên văn từng ký tự.</li>
+                <li><strong>LCS (Longest Common Subsequence):</strong> Đo độ dài dãy token chung theo cùng thứ tự.</li>
+                <li><strong>N-gram Overlap:</strong> So sánh các cụm liên tiếp gồm hai hoặc ba token; hệ thống dùng điểm cao hơn.</li>
+                <li><strong>Contiguous Match:</strong> Đo dãy token giống nhau dài nhất và liên tục.</li>
               </ul>
             </div>
           </div>
@@ -403,8 +392,7 @@ export function LandingAcademicContent() {
             </h3>
             <div className="c-faq-answer">
               <p>
-                Tuyệt đối không. Đối với lượt kiểm tra nhanh của khách, văn bản chỉ nạp vào bộ nhớ RAM tạm thời để phân tích và tự động hủy bỏ ngay sau đó. 
-                Đối với tài khoản cá nhân, kết quả được mã hóa và chỉ duy nhất chủ tài khoản có quyền truy cập hoặc xóa vĩnh viễn khỏi lịch sử.
+                Với lượt thử mới của khách (tối đa 300 ký tự), nội dung không được ghi vào cơ sở dữ liệu; kết quả chỉ khả dụng trong bộ nhớ của tiến trình xử lý. Một số lượt thử trước thay đổi này có thể đã lưu câu đối chiếu. Với tài khoản đăng nhập, văn bản và báo cáo được lưu trong lịch sử để chủ tài khoản xem hoặc xóa. Khi tìm nguồn công khai, hệ thống gửi cụm từ trích từ văn bản đến dịch vụ tìm kiếm web. Xem <Link to="/privacy">Chính sách bảo mật</Link> trước khi gửi tài liệu.
               </p>
             </div>
           </div>
@@ -440,9 +428,7 @@ export function LandingAcademicContent() {
             </h3>
             <div className="c-faq-answer">
               <p>
-                Giữ nguyên họ tên tác giả bằng chữ Hán, ghi năm xuất bản trong ngoặc đơn, tên tài liệu bằng chữ Hán kèm theo bản dịch nghĩa 
-                tiếng Việt hoặc tiếng Anh đặt trong dấu ngoặc vuông <code>[...]</code>. Chi tiết từng trường hợp sách chuyên khảo hay bài báo khoa học 
-                đều có bài hướng dẫn cụ thể trong mục Kiến thức.
+                APA 7 thường yêu cầu chuyển tựa đề nguồn chữ phi Latinh sang chữ Latinh và kèm bản dịch trong ngoặc vuông, nhưng chi tiết tùy ngôn ngữ bài viết và hướng dẫn nơi nộp. Hãy kiểm tra yêu cầu của trường hoặc tạp chí; xem <Link to="/kien-thuc/cach-trich-dan-tai-lieu-tieng-trung-theo-apa">bài hướng dẫn và nguồn tham khảo</Link>.
               </p>
             </div>
           </div>
@@ -453,8 +439,7 @@ export function LandingAcademicContent() {
             </h3>
             <div className="c-faq-answer">
               <p>
-                Không. C-checker được duy trì phi thương mại với mục tiêu phụng sự giáo dục và hỗ trợ cộng đồng sinh viên, giảng viên và các nhà nghiên cứu 
-                tiếng Trung tại Việt Nam tiếp cận công nghệ kiểm chứng văn bản hiện đại một cách hoàn toàn miễn phí.
+                Hiện tại, C-checker cung cấp miễn phí các chức năng trên website; một số tính năng như tải tệp yêu cầu đăng nhập và lượt thử của khách được giới hạn độ dài. Nếu quảng cáo được bật sau khi Google phê duyệt, thông tin này sẽ được cập nhật tại Chính sách bảo mật.
               </p>
             </div>
           </div>

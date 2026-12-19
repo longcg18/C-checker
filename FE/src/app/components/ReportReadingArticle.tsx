@@ -16,7 +16,7 @@ export function ReportReadingArticle() {
           <p className="c-page-subtitle">
             Cách diễn giải từng chỉ số, đối chiếu nguồn và đưa ra nhận định thận trọng về mức độ trùng lặp của văn bản tiếng Trung.
           </p>
-          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 01/09/2026 · 10 phút đọc</div>
+          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 19/12/2026 · 10 phút đọc</div>
         </header>
 
         <div className="c-page-content c-article-content">
@@ -32,9 +32,9 @@ export function ReportReadingArticle() {
 
           <section>
             <h2>2. Hiểu phần tổng quan của báo cáo</h2>
-            <h3>Trùng lặp cả bài</h3>
+            <h3>Điểm trung bình toàn bài</h3>
             <p>
-              Đây là điểm trung bình của các câu đã kiểm tra. Với mỗi câu, hệ thống lấy ứng viên có điểm cao nhất; sau đó tính trung bình trên toàn bộ số câu. Con số này phản ánh mức độ tương đồng phân bố trong tài liệu tốt hơn việc chỉ nhìn một câu đơn lẻ. Nó không phải tỷ lệ phần trăm số chữ đã sao chép theo nghĩa tuyệt đối.
+              Đây là điểm trung bình của các câu đã kiểm tra. Với mỗi câu, hệ thống lấy ứng viên có điểm cao nhất; sau đó tính trung bình trên toàn bộ số câu. Con số này là một cách tóm tắt kết quả, không phải tỷ lệ phần trăm số chữ đã sao chép hay kết luận về toàn bộ tài liệu.
             </p>
             <div className="c-guide-table" role="table" aria-label="Ngưỡng cảnh báo toàn bài">
               <div className="c-guide-table-row c-guide-table-header" role="row"><span>Mức cảnh báo</span><span>Điều kiện hiện tại</span></div>
@@ -55,12 +55,12 @@ export function ReportReadingArticle() {
           </section>
 
           <section>
-            <h2>3. Năm chỉ số trong từng thẻ nguồn</h2>
+            <h2>3. Bốn chỉ số trong từng thẻ nguồn</h2>
             <p>Mỗi nguồn nghi ngờ được chấm theo bốn phép đo, sau đó kết hợp thành điểm Final:</p>
             <div className="c-about-tech-grid">
               <div className="c-about-tech-card c-about-tech-card--blue"><div className="c-about-tech-icon">L</div><h3>LCS — 35%</h3><p>Đo độ dài chuỗi từ chung theo đúng thứ tự, kể cả khi giữa các từ có phần được chèn thêm. Chỉ số này nhạy với việc giữ nguyên nhiều từ nhưng chỉnh sửa rải rác.</p></div>
-              <div className="c-about-tech-card c-about-tech-card--purple"><div className="c-about-tech-icon">N</div><h3>N-gram — 20%</h3><p>So sánh các cặp từ liền nhau. Điểm tăng khi hai đoạn giữ lại nhiều cụm từ ngắn giống nhau và cùng trật tự cục bộ.</p></div>
-              <div className="c-about-tech-card c-about-tech-card--green"><div className="c-about-tech-icon">S</div><h3>Semantic — 35%</h3><p>Dùng mô hình MiniLM đa ngôn ngữ để đo độ gần về ý nghĩa. Chỉ số có thể phát hiện diễn đạt lại, nhưng cũng có thể cao với hai câu cùng chủ đề mà không sao chép nhau.</p></div>
+              <div className="c-about-tech-card c-about-tech-card--purple"><div className="c-about-tech-icon">N</div><h3>N-gram — 20%</h3><p>So sánh bigram và trigram, rồi dùng điểm cao hơn. Điểm phụ thuộc cách phân đoạn token và không tự đánh giá trích dẫn.</p></div>
+              <div className="c-about-tech-card c-about-tech-card--green"><div className="c-about-tech-icon">S</div><h3>Semantic — 35%</h3><p>Dùng mô hình MiniLM đa ngôn ngữ để ước lượng độ gần về ý nghĩa. Điểm cao có thể xuất hiện ở câu diễn đạt lại hoặc ở hai câu cùng chủ đề; cần đọc nguồn và ngữ cảnh để phân biệt.</p></div>
               <div className="c-about-tech-card c-about-tech-card--amber"><div className="c-about-tech-icon">C</div><h3>Contiguous — 10%</h3><p>Đo chuỗi token giống nhau dài nhất và liền mạch. Nó hữu ích khi một cụm chữ được chép nguyên văn liên tục.</p></div>
             </div>
             <p>

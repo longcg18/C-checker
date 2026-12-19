@@ -25,7 +25,7 @@ export function AboutPage({ onBack }: AboutPageProps) {
           </div>
           <h1 className="c-page-title">Hệ thống khảo chứng &amp; đối soát văn bản tiếng Trung</h1>
           <p className="c-page-subtitle">
-            Nền tảng công nghệ học thuật tiên phong tại Việt Nam hỗ trợ phân tích ngữ liệu, nhận diện mức độ tương đồng và bảo tồn sự liêm chính học thuật trong nghiên cứu Hán ngữ.
+            Công cụ hỗ trợ phân tích mức độ tương đồng trong văn bản tiếng Trung và giúp người viết kiểm tra các nguồn công khai.
           </p>
         </header>
 
@@ -35,7 +35,7 @@ export function AboutPage({ onBack }: AboutPageProps) {
             <h2 className="c-page-section-title">Sứ mệnh vì sự Liêm chính Học thuật</h2>
             <div className="c-about-mission">
               <p className="c-about-text">
-                Trong bối cảnh hợp tác giáo dục và nghiên cứu Hán học ngày càng sâu rộng tại Việt Nam, nhu cầu thẩm định tính nguyên bản của các công trình nghiên cứu, khóa luận tốt nghiệp và bản thảo học thuật ngày càng trở nên cấp thiết. Đặc thù của chữ tượng hình (方块字) — không có khoảng trắng phân định ranh giới từ và cấu trúc ngữ nghĩa hàm súc — khiến các công cụ quét chuỗi phương Tây thông thường khó lòng đáp ứng chuẩn xác.
+                Tiếng Trung không dùng khoảng trắng để phân tách từ như một số ngôn ngữ viết bằng chữ cái Latin. Vì vậy, việc so sánh văn bản cần tính đến cách phân đoạn câu và token. C-checker kết hợp một số phép so khớp chuỗi với mô hình ngữ nghĩa đa ngữ để hỗ trợ rà soát các nguồn công khai.
               </p>
               <p className="c-about-text">
                 <strong>C-checker</strong> được nghiên cứu và phát triển nhằm mang đến một giải pháp đối soát Hán văn chuyên biệt, minh bạch và hoàn toàn miễn phí. Chúng tôi xây dựng hệ thống như một người trợ lý học thuật đắc lực giúp người học tự hoàn thiện tác phẩm, tôn trọng chuẩn mực trích dẫn và nâng cao giá trị nghiên cứu khoa học.
@@ -49,9 +49,9 @@ export function AboutPage({ onBack }: AboutPageProps) {
             <div className="c-about-tech-grid">
               <article className="c-about-tech-card">
                 <span className="c-tech-label">SEMANTIC AI</span>
-                <h3>Mô hình Ngôn ngữ MiniLM</h3>
+                <h3>Mô hình embedding MiniLM</h3>
                 <p>
-                  Mô hình Transformer nhúng vector không gian 384 chiều, phân tích ngữ nghĩa sâu của từng phát ngôn. Có khả năng phát hiện các hình thức diễn đạt lại (paraphrase), thay thế từ đồng nghĩa và biến đổi cấu trúc ngữ pháp mà các thuật toán so chuỗi đơn thuần bỏ sót.
+                  Mô hình Transformer đa ngữ tạo biểu diễn vector 384 chiều để ước lượng độ gần ngữ nghĩa giữa các câu. Điểm gần nghĩa giúp tìm vị trí cần xem lại, nhưng có thể bỏ sót hoặc đánh dấu nhầm và không tự kết luận đạo văn.
                 </p>
               </article>
 
@@ -59,7 +59,7 @@ export function AboutPage({ onBack }: AboutPageProps) {
                 <span className="c-tech-label">LEXICAL MATCH</span>
                 <h3>Thuật toán LCS (Chuỗi con dài nhất)</h3>
                 <p>
-                  Longest Common Subsequence — Đo lường chuỗi ký tự chung dài nhất giữa văn bản khảo sát và ngữ liệu đối sánh. Nhận diện chuẩn xác các phân đoạn sao chép nguyên văn kể cả khi bị chèn thêm các hư từ hoặc trợ từ tiếng Trung.
+                  Longest Common Subsequence — Đo dãy token chung dài nhất theo cùng thứ tự trong văn bản khảo sát và nguồn đối chiếu. Phép đo có thể nhận ra một số chỉnh sửa nhỏ, nhưng không xác định trích dẫn có hợp lệ hay không.
                 </p>
               </article>
 
@@ -67,15 +67,15 @@ export function AboutPage({ onBack }: AboutPageProps) {
                 <span className="c-tech-label">N-GRAM ANALYSIS</span>
                 <h3>Phân tích Tổ hợp N-gram</h3>
                 <p>
-                  So khớp các khối cụm 3-gram và 4-gram ký tự Hán tự liên tiếp, giúp phát hiện sự xáo trộn trật tự từ ngữ và các cụm thành ngữ (成语), quán dụng ngữ đặc trưng trong tiếng Trung học thuật.
+                  So khớp các nhóm hai token (bigram) và ba token (trigram), rồi dùng điểm cao hơn. Kết quả phụ thuộc vào cách phân đoạn và không tự phân biệt cụm thuật ngữ phổ biến với nội dung sao chép.
                 </p>
               </article>
 
               <article className="c-about-tech-card">
-                <span className="c-tech-label">DUAL-SYSTEM</span>
-                <h3>Liên thông Giản thể &amp; Phồn thể</h3>
+                <span className="c-tech-label">SCRIPT LIMIT</span>
+                <h3>Giới hạn Giản thể &amp; Phồn thể</h3>
                 <p>
-                  Thuật toán chuẩn hóa tự động liên kết ngữ nghĩa giữa hai hệ chữ Hán giản thể (简体) và phồn thể (繁體), đảm bảo tính công bằng khi đối soát tài liệu trích lục từ các nguồn tư liệu cổ điển hoặc khu vực sử dụng phồn thể.
+                  C-checker không tự chuyển đổi giữa chữ Hán giản thể (简体) và phồn thể (繁體). Khác biệt ký tự có thể làm giảm điểm so khớp câu chữ; điểm ngữ nghĩa có thể hỗ trợ tìm một số cặp gần nghĩa nhưng không bảo đảm phát hiện hết.
                 </p>
               </article>
             </div>
@@ -97,7 +97,7 @@ export function AboutPage({ onBack }: AboutPageProps) {
                 <div className="c-audience-badge">II</div>
                 <div>
                   <strong>Giảng viên &amp; Hội đồng Thẩm định</strong>
-                  <p>Hỗ trợ công tác đánh giá tính độc lập của các báo cáo học thuật, bài thu hoạch và công trình nghiên cứu của học viên.</p>
+                  <p>Hỗ trợ mở một số nguồn công khai và rà soát các đoạn tương đồng trong báo cáo, bài thu hoạch và công trình nghiên cứu.</p>
                 </div>
               </div>
 
@@ -105,7 +105,7 @@ export function AboutPage({ onBack }: AboutPageProps) {
                 <div className="c-audience-badge">III</div>
                 <div>
                   <strong>Nhà nghiên cứu &amp; Tác giả</strong>
-                  <p>Kiểm chứng nguồn trích dẫn sơ cấp/thứ cấp, đối soát mức độ nguyên bản của bản thảo trước khi gửi đến các tạp chí khoa học chuyên ngành.</p>
+                  <p>Rà soát một số đoạn tương đồng và mở nguồn công khai để tự kiểm tra trích dẫn trước khi gửi bản thảo.</p>
                 </div>
               </div>
             </div>

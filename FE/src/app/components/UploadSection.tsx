@@ -246,7 +246,7 @@ export function UploadSection({ onAnalyze, isAnalyzing, onReset, currentPhase, i
               <div className="c-dropzone-icon-locked">🔒</div>
               <p className="c-dropzone-text">Tính năng tải tệp dành riêng cho thành viên</p>
               <p className="c-dropzone-hint">
-                Vui lòng nhấn nút <strong>Đăng nhập Google</strong> ở góc trên bên phải để tải tệp không giới hạn độ dài và lưu trữ lịch sử đối soát.
+                Vui lòng nhấn nút <strong>Đăng nhập Google</strong> ở góc trên bên phải để tải tệp trong giới hạn dịch vụ và lưu lịch sử đối chiếu.
               </p>
             </div>
           )
@@ -259,7 +259,7 @@ export function UploadSection({ onAnalyze, isAnalyzing, onReset, currentPhase, i
               className="c-studio-textarea"
               value={isParsing ? 'Đang trích xuất nội dung văn bản chữ Hán từ tệp...' : textInput}
               onChange={(e) => setTextInput(e.target.value)}
-              placeholder="Dán hoặc nhập đoạn văn bản chữ Hán (简体 / 繁體) vào đây để bắt đầu đối soát...&#10;&#10;Yêu cầu văn bản chứa ít nhất 6 ký tự Hán tự để mô hình AI phân tích chính xác."
+              placeholder="Dán hoặc nhập đoạn văn bản chữ Hán (简体 / 繁體) vào đây để bắt đầu đối chiếu...&#10;&#10;Cần ít nhất 6 ký tự Hán để bắt đầu phân tích."
               disabled={isAnalyzing || isParsing}
               rows={9}
             />
@@ -332,20 +332,20 @@ export function UploadSection({ onAnalyze, isAnalyzing, onReset, currentPhase, i
       {/* ── Academic Trust Ribbon (Ngay dưới Studio) ── */}
       <div className="c-trust-ribbon">
         <div className="c-ribbon-item">
-          <span className="c-ribbon-strong">99.2%</span>
-          <span className="c-ribbon-label">Độ chính xác ngữ nghĩa</span>
+          <span className="c-ribbon-strong">Tham khảo</span>
+          <span className="c-ribbon-label">Không thay thế đánh giá chuyên môn</span>
         </div>
         <div className="c-ribbon-item">
           <span className="c-ribbon-strong">MiniLM + LCS</span>
           <span className="c-ribbon-label">Phân tích kép ngữ nghĩa &amp; chuỗi</span>
         </div>
         <div className="c-ribbon-item">
-          <span className="c-ribbon-strong">0 Ký tự lưu trữ</span>
-          <span className="c-ribbon-label">Bảo mật tác quyền bản thảo</span>
+          <span className="c-ribbon-strong">Khách: không ghi văn bản vào DB</span>
+          <span className="c-ribbon-label">Metadata tác vụ vẫn lưu; tài khoản có lịch sử báo cáo</span>
         </div>
         <div className="c-ribbon-item">
-          <span className="c-ribbon-strong">100% Phi lợi nhuận</span>
-          <span className="c-ribbon-label">Hỗ trợ nghiên cứu học thuật</span>
+          <span className="c-ribbon-strong">Miễn phí sử dụng</span>
+          <span className="c-ribbon-label">Lượt thử không cần đăng nhập: tối đa 300 ký tự</span>
         </div>
       </div>
     </div>

@@ -17,13 +17,13 @@ export function QuotesVsCitationsArticle() {
           <p className="c-page-subtitle">
             Phân định rõ ràng giữa trích dẫn nguyên văn và diễn giải (paraphrase), các trường hợp bắt buộc đặt dấu ngoặc kép và cách khắc phục lỗi đạo văn vô ý.
           </p>
-          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 03/09/2026 · 8 phút đọc</div>
+          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 19/12/2026 · 8 phút đọc</div>
         </header>
 
         <div className="c-page-content c-article-content">
           <section>
             <p>
-              Đây là một trong những lỗi phổ biến nhất dẫn đến đạo văn vô ý: người viết đã ghi tên tác giả và năm xuất bản, nghĩ rằng như vậy là đủ, nhưng lại giữ nguyên gần như toàn bộ câu chữ gốc mà không đặt trong ngoặc kép. Về mặt học thuật, đây vẫn được xem là sao chép nguyên văn không đúng cách.
+              Chỉ ghi tên tác giả và năm chưa đủ nếu bạn giữ nguyên câu chữ của nguồn mà không đánh dấu đó là trích dẫn trực tiếp. Khi diễn giải, hãy dùng cách viết của mình và dẫn nguồn cho ý tưởng; yêu cầu chi tiết còn tùy chuẩn trích dẫn và hướng dẫn của nơi nhận bài.
             </p>
           </section>
 
@@ -32,24 +32,24 @@ export function QuotesVsCitationsArticle() {
             <p>Khi đưa ý tưởng của người khác vào bài viết, bạn có hai lựa chọn:</p>
             <ol className="c-article-steps">
               <li>
-                <strong>Trích dẫn nguyên văn (quote):</strong> giữ y nguyên câu chữ của tác giả gốc, đặt trong ngoặc kép, kèm nguồn và số trang.
+                <strong>Trích dẫn nguyên văn (quote):</strong> giữ y nguyên câu chữ của tác giả gốc, đánh dấu theo định dạng của chuẩn bạn dùng (ngoặc kép hoặc trích dẫn khối), và ghi nguồn cùng vị trí trích dẫn nếu chuẩn yêu cầu.
               </li>
               <li>
-                <strong>Diễn giải (paraphrase):</strong> viết lại ý tưởng đó bằng cách hành văn, cấu trúc câu của riêng mình, chỉ cần dẫn nguồn (không cần ngoặc kép).
+                <strong>Diễn giải (paraphrase):</strong> viết lại ý tưởng đó bằng cách hành văn của mình, đồng thời dẫn nguồn. Không dùng ngoặc kép nếu không giữ nguyên câu chữ, trừ khi quy định nơi nhận bài yêu cầu khác.
               </li>
             </ol>
             <p>
-              Vấn đề nảy sinh khi người viết diễn giải nhưng chỉ đổi vài từ, giữ nguyên cấu trúc câu và phần lớn từ vựng gốc — đây không phải paraphrase thật sự và vẫn cần ngoặc kép nếu muốn giữ nguyên mức độ giống với bản gốc như vậy.
+              Nếu chỉ đổi vài từ nhưng giữ sát cách diễn đạt của nguồn, hãy viết lại thực chất hơn hoặc trích nguyên văn phần chữ được giữ lại theo quy định áp dụng. Ghi nguồn là cần thiết trong cả hai trường hợp; chỉ có trích dẫn nguồn không biến câu chép nguyên văn thành paraphrase.
             </p>
           </section>
 
           <section>
             <h2>Khi nào bắt buộc phải đặt ngoặc kép</h2>
             <ul className="c-check-list">
-              <li><strong>Giữ nguyên từ 5–7 từ liên tiếp trở lên</strong> trùng khớp với câu gốc, đặc biệt là cụm từ có tính đặc trưng, không phải cách diễn đạt thông thường.</li>
-              <li><strong>Trích dẫn định nghĩa chính thức</strong> của một khái niệm, thuật ngữ chuyên ngành mà tác giả đưa ra — vì định nghĩa cần chính xác tuyệt đối, không nên tự diễn giải vì có thể làm sai lệch nghĩa.</li>
+              <li><strong>Giữ nguyên cách diễn đạt đặc trưng của nguồn:</strong> không có mốc số từ chung áp dụng cho mọi ngành và mọi quy định. Nếu dùng nguyên cụm từ riêng biệt, hãy đánh dấu và dẫn nguồn theo hướng dẫn của nơi nhận bài; thuật ngữ hoặc cụm thông dụng cần được xem trong ngữ cảnh.</li>
+              <li><strong>Dùng nguyên văn một định nghĩa:</strong> chỉ trích dẫn khi chính câu chữ là cần thiết; nếu diễn giải bằng lời của mình, vẫn ghi nguồn và giữ đúng phạm vi định nghĩa.</li>
               <li><strong>Trích một câu nhận định, kết luận quan trọng</strong> mà bản thân câu chữ đó có giá trị lập luận (ví dụ một tuyên bố mang tính bước ngoặt trong nghiên cứu).</li>
-              <li><strong>Trích số liệu, kết quả nghiên cứu được diễn đạt theo cách đặc trưng</strong> của tác giả gốc, nếu bạn muốn giữ nguyên cách diễn đạt đó thay vì tự tóm tắt lại.</li>
+              <li><strong>Muốn phân tích chính câu chữ của tác giả</strong> hoặc cách diễn đạt đó có ý nghĩa đặc biệt; số liệu và kết quả có thể được tóm tắt bằng lời của bạn kèm trích dẫn.</li>
             </ul>
           </section>
 
@@ -65,19 +65,22 @@ export function QuotesVsCitationsArticle() {
           <section>
             <h2>Ví dụ minh họa cụ thể</h2>
             <div className="c-article-note">
+              Tất cả tên tác giả, năm, số trang và câu nguồn trong phần này đều là dữ liệu giả định để minh họa cách trình bày; không phải trích dẫn từ một nghiên cứu có thật.
+            </div>
+            <div className="c-article-note">
               <strong>Câu gốc (tiếng Trung, dịch nghĩa):</strong> &ldquo;Việc học tiếng Hán của lưu học sinh nước ngoài chịu ảnh hưởng sâu sắc bởi môi trường giao tiếp thực tế, không chỉ dừng lại ở kiến thức trên lớp học.&rdquo;
             </div>
 
             <div className="c-article-example">
-              <p><strong>Paraphrase đúng cách:</strong> Theo Vương Phương (2018), quá trình tiếp thu tiếng Hán của sinh viên nước ngoài phụ thuộc nhiều vào việc tiếp xúc thực tế với người bản xứ, chứ không chỉ giới hạn trong nội dung giảng dạy chính khóa.</p>
+              <p><strong>Paraphrase có dẫn nguồn:</strong> Theo Tác giả mẫu (năm), quá trình tiếp thu tiếng Hán của người học có liên hệ với mức độ tiếp xúc thực tế, bên cạnh nội dung trên lớp.</p>
             </div>
 
             <div className="c-article-example">
-              <p><strong>Diễn giải sai (đổi vài từ, giữ nguyên cấu trúc):</strong> Việc học tiếng Hán của sinh viên nước ngoài chịu tác động sâu sắc bởi bối cảnh giao tiếp thực tế, không chỉ giới hạn ở kiến thức trong lớp học (Vương Phương, 2018). — <em>Đây gần như là câu gốc, cần đặt trong ngoặc kép nếu giữ mức độ này.</em></p>
+              <p><strong>Diễn giải quá sát nguồn:</strong> Việc học tiếng Hán của người học chịu ảnh hưởng sâu sắc bởi môi trường giao tiếp thực tế, không chỉ dừng ở kiến thức trên lớp (Tác giả mẫu, năm). — <em>Câu này chỉ đổi một số từ và vẫn bám sát cách diễn đạt giả định; hãy viết lại thực chất hơn hoặc trích nguyên văn theo quy định.</em></p>
             </div>
 
             <div className="c-article-example">
-              <p><strong>Trích dẫn nguyên văn đúng cách:</strong> Vương Phương (2018) nhận định: &ldquo;Việc học tiếng Hán của lưu học sinh nước ngoài chịu ảnh hưởng sâu sắc bởi môi trường giao tiếp thực tế, không chỉ dừng lại ở kiến thức trên lớp học&rdquo; (tr. 45).</p>
+              <p><strong>Trích dẫn nguyên văn:</strong> Tác giả mẫu (năm) nhận định: &ldquo;Việc học tiếng Hán của lưu học sinh nước ngoài chịu ảnh hưởng sâu sắc bởi môi trường giao tiếp thực tế, không chỉ dừng lại ở kiến thức trên lớp học&rdquo; (tr. xx).</p>
             </div>
           </section>
 
@@ -91,8 +94,17 @@ export function QuotesVsCitationsArticle() {
           <section>
             <h2>Cách kiểm tra lại trước khi nộp</h2>
             <p>
-              Sau khi viết xong, hãy đọc lại từng câu có trích dẫn và tự hỏi: nếu bỏ ngoặc kép đi, câu này có còn giống hệt bản gốc không? Nếu có, hãy chọn một trong hai: thêm ngoặc kép hoặc diễn giải sâu hơn. Chạy văn bản qua C-checker sẽ giúp bạn khoanh vùng chính xác những câu nào đang ở tình trạng &ldquo;lửng lơ&rdquo; giữa trích dẫn và diễn giải.
+              Sau khi viết xong, hãy mở lại nguồn để kiểm tra câu chữ, ý nghĩa và trích dẫn. C-checker có thể đưa ra một số câu và nguồn công khai cần xem lại, nhưng có thể bỏ sót nguồn hoặc đánh dấu nhầm; công cụ không xác minh thay bạn việc trích dẫn đã đúng chưa.
             </p>
+          </section>
+
+          <section>
+            <h2>Tài liệu tham khảo về trích dẫn và diễn giải</h2>
+            <ul className="c-guide-list">
+              <li><a href="https://owl.purdue.edu/owl/resources/preventing_plagiarism/avoiding_plagiarism/handout_paraphrasing_from_media.html" target="_blank" rel="noopener noreferrer">Purdue OWL: hướng dẫn paraphrase</a> — quy trình hiểu nguồn, viết lại và ghi nguồn.</li>
+              <li><a href="https://writing.wisc.edu/handbook/academicwriting/quotingsources/" target="_blank" rel="noopener noreferrer">University of Wisconsin–Madison Writing Center: trích dẫn và paraphrase</a> — phân biệt câu trích, diễn giải và ngôn ngữ dùng chung.</li>
+            </ul>
+            <p>Đây là hướng dẫn tham khảo; hãy ưu tiên chuẩn trích dẫn và quy định do trường, khoa hoặc tạp chí yêu cầu.</p>
           </section>
         </div>
       </div>

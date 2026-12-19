@@ -17,7 +17,7 @@ export function SecondarySourceCitationArticle() {
           <p className="c-page-subtitle">
             Khái niệm nguồn sơ cấp và thứ cấp, cách dùng &ldquo;dẫn theo&rdquo; (as cited in / 转引自) trong tài liệu tiếng Trung và các nguyên tắc trích dẫn gián tiếp chuẩn mực.
           </p>
-          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 03/09/2026 · 8 phút đọc</div>
+          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 19/12/2026 · 8 phút đọc</div>
         </header>
 
         <div className="c-page-content c-article-content">
@@ -46,7 +46,7 @@ export function SecondarySourceCitationArticle() {
               <li>Tài liệu gốc <strong>quá khó tiếp cận trong thời gian làm luận văn</strong> (chỉ có bản in tại thư viện nước ngoài).</li>
             </ul>
             <p>
-              Ngoại trừ các trường hợp trên, <strong>nên ưu tiên tìm đọc nguồn gốc</strong> thay vì trích qua nguồn thứ cấp, vì cách diễn giải của tác giả B có thể đã làm lệch một phần ý nghĩa ban đầu của tác giả A.
+              Hãy dùng nguồn thứ cấp một cách tiết chế và ưu tiên tìm đọc nguồn gốc nếu có thể. Theo APA Style, có thể cần đến nguồn thứ cấp khi công trình gốc không xuất bản, không còn khả dụng hoặc chỉ có ở ngôn ngữ bạn không hiểu; quy định của môn học hoặc tạp chí vẫn được ưu tiên.
             </p>
           </section>
 
@@ -63,7 +63,7 @@ export function SecondarySourceCitationArticle() {
               <code>Một nghiên cứu trước đó (A, 1995, as cited in B, 2018) đã chỉ ra rằng...</code>
             </div>
             <div className="c-article-note">
-              <strong>Điểm then chốt:</strong> Bạn <strong>chỉ đưa tác giả B vào danh mục tài liệu tham khảo cuối bài</strong>, vì đó là tài liệu bạn thực sự đọc. Tác giả A chỉ xuất hiện trong phần trích dẫn trong bài, không có mục riêng trong danh mục — trừ khi bạn thực sự đã đọc và kiểm chứng công trình gốc của A.
+              <strong>Theo APA 7:</strong> trong văn bản, nêu tác giả nguồn gốc A rồi ghi &ldquo;as cited in&rdquo; cùng nguồn thứ cấp B đã đọc; nếu biết năm của A thì ghi năm đó. Danh mục tài liệu tham khảo chỉ liệt kê nguồn B mà bạn thực sự đã đọc, trừ khi bạn cũng trực tiếp trích dẫn một nguồn khác.
             </div>
 
             <h3>Với tài liệu tiếng Trung</h3>
@@ -72,7 +72,7 @@ export function SecondarySourceCitationArticle() {
               <code>王 (1995年, 转引自 王李, 2018) 指出... [Vương (1995), dẫn theo Vương Lý (2018), chỉ ra rằng...]</code>
             </div>
             <p>
-              Từ <strong>转引自</strong> (zhuǎnyǐn zì) trong tiếng Trung tương đương với &ldquo;dẫn theo&rdquo; trong tiếng Việt hoặc &ldquo;as cited in&rdquo; trong tiếng Anh, thường dùng trong các luận văn, bài báo học thuật tiếng Trung khi trích dẫn nguồn thứ cấp.
+              Cụm <strong>转引自</strong> (zhuǎnyǐn zì) có thể được dùng với nghĩa &ldquo;dẫn theo&rdquo;. Cách trình bày cụ thể trong tài liệu tiếng Trung tùy chuẩn và yêu cầu nơi nộp bài; ví dụ này không thay thế hướng dẫn của cơ sở đào tạo.
             </p>
           </section>
 
@@ -93,8 +93,15 @@ export function SecondarySourceCitationArticle() {
               <li>Không ghi rõ &ldquo;dẫn theo&rdquo; trong trích dẫn, khiến người đọc hiểu nhầm bạn đã đọc trực tiếp công trình gốc.</li>
             </ul>
             <p>
-              Sau khi hoàn thiện phần trích dẫn, hãy kiểm tra lại bằng C-checker để đảm bảo các đoạn dẫn theo nguồn thứ cấp đã được diễn đạt rõ ràng, không bị lẫn với văn bản gốc của tác giả B.
+              C-checker có thể đưa ra một số câu và nguồn công khai cần xem lại, nhưng không xác minh được rằng bạn đã thực sự đọc nguồn, diễn đạt chính xác hay trích dẫn đúng chuẩn.
             </p>
+          </section>
+          <section>
+            <h2>Tài liệu tham khảo</h2>
+            <ul className="c-guide-list">
+              <li><a href="https://apastyle.apa.org/style-grammar-guidelines/citations/secondary-sources" target="_blank" rel="noopener noreferrer">APA Style: Secondary Sources</a>.</li>
+            </ul>
+            <p>Các ví dụ A/B trong bài là ví dụ minh họa. Hãy kiểm tra quy định trích dẫn mà trường hoặc tạp chí yêu cầu.</p>
           </section>
         </div>
       </div>

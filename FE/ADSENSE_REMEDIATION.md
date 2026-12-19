@@ -1,0 +1,15 @@
+
+## Bổ sung rà soát nguồn và độ chính xác biên tập (19/12/2026)
+
+- Đối chiếu trực tiếp Luật về ngôn ngữ nói và viết chuẩn của Trung Quốc trên trang Bộ Giáo dục: Điều 18 mô tả Scheme for the Chinese Phonetic Alphabet là công cụ ghi âm/phiên tự và chuẩn chữ La-tinh cho tên người, địa danh, tài liệu Trung Quốc trong các ngữ cảnh nêu tại luật. Vì vậy đã bỏ cách gọi Pinyin là “cách phiên âm quốc tế”, diễn đạt phạm vi thận trọng hơn và thêm link nguồn vào bài tài liệu tham khảo tiếng Trung. Nguồn: https://en.moe.gov.cn/Resources/Laws_and_Policies/201506/t20150626_191388.html
+- Sửa bài “Kiến thức phổ thông”: ba điểm đánh giá nay được nêu là gợi ý, không phải bộ tiêu chí cứng; bỏ lời khuyên rằng mọi trường hợp không đạt đủ ba tiêu chí chắc chắn phải trích dẫn; nêu rõ yêu cầu phụ thuộc trường/tạp chí và khuyến khích hỏi người hướng dẫn khi phân vân.
+- Sửa ví dụ chữ Hán: trước đây gán cả biểu âm lẫn biểu ý cho “bộ thủ” nói chung, không chính xác. Bản mới chỉ nói nhiều chữ hình thanh có thành tố gợi nghĩa và thành tố gợi âm, đồng thời giới hạn rõ rằng điều này không đúng với mọi chữ.
+- Sửa đoạn hướng dẫn C-checker: điểm tương đồng cao chỉ là dấu hiệu đối chiếu câu chữ, không chứng minh thông tin không phải kiến thức phổ thông hay tự quyết định việc cần dẫn nguồn.
+- Sửa bài tài liệu tham khảo tiếng Trung: bản dịch tiêu đề chỉ áp dụng nếu hướng dẫn cơ sở cho phép/yêu cầu; bản Pinyin không được quảng bá như giải pháp phổ quát. Các ví dụ tiếp tục được gắn nhãn giữ chỗ và bài nhắc ưu tiên mẫu của trường.
+- Đây là các lỗi/điểm yếu nội dung đã xác định và xử lý trong source; chưa có bằng chứng chúng là lý do Google từ chối. Cần kiểm tra AdSense Sites/Policy Center và production sau khi được chủ site phát hành để chốt nguyên nhân.
+
+## Kiểm soát nội dung có thể hỗ trợ né phát hiện (19/12/2026)
+
+- Rà lại bài `/kien-thuc/cach-giam-ty-le-trung-lap-ma-khong-lam-sai-y`: dù tiêu đề và disclaimer đã chuyển sang liêm chính học thuật, nội dung còn trình bày các phép đảo cấu trúc, danh từ hóa và ví dụ cặp câu trước/sau; đồng thời nêu N-gram/LCS trong ngữ cảnh “bắt” cách sửa. Đây là chỉ dẫn kép dùng được để né phát hiện dù bài có lời cảnh báo.
+- Đã thay phần kỹ thuật đó bằng quy trình ghi nguồn (tác giả/năm/trang), đọc hiểu rồi viết ghi chú khi đã đóng nguồn, đối chiếu nghĩa, tổng hợp theo câu hỏi nghiên cứu, dẫn nguồn cho ý mượn và đánh dấu lời văn giữ nguyên. Ví dụ câu Trung trước/sau đã bỏ; ví dụ mới là placeholder minh họa ghi nguồn, không phải nghiên cứu thật. Đã sửa thêm mô tả công cụ không đảm bảo truy cập CNKI/Wanfang và gắn hai nguồn Purdue OWL về paraphrase/tổng hợp.
+- Đây là giảm rủi ro nội dung theo yêu cầu Google không chạy ads trên nội dung giúp người dùng đánh lừa người khác và trên màn hình không có publisher-content; không kết luận đây chính là nguyên nhân AdSense từ chối. Nguồn: https://support.google.com/publisherpolicies/answer/10502938?hl=en ; https://owl.purdue.edu/owl/research_and_citation/using_research/quoting_paraphrasing_and_summarizing/paraphrasing.html ; https://owl.purdue.edu/owl/research_and_citation/using_research/quoting_paraphrasing_and_summarizing/index.html

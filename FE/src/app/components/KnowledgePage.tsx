@@ -21,11 +21,11 @@ const articles: ArticleItem[] = [
   },
   {
     href: '/kien-thuc/cach-giam-ty-le-trung-lap-ma-khong-lam-sai-y',
-    title: 'Cách giảm tỷ lệ trùng lặp mà không làm sai ý bài viết',
-    description: 'Quy trình 4 bước xử lý đoạn văn bị trùng lặp, kỹ thuật biến đổi câu tiếng Trung an toàn và cạm bẫy lách máy cần tránh.',
+    title: 'Cách xử lý văn bản bị đánh dấu tương đồng có trách nhiệm',
+    description: 'Cách mở nguồn, kiểm tra trích dẫn và sửa văn bản theo quy định học thuật thay vì chỉ tìm cách hạ điểm.',
     category: 'method',
     categoryLabel: 'PHƯƠNG PHÁP VIẾT',
-    readTime: '9 phút đọc'
+      readTime: '10 phút đọc'
   },
   {
     href: '/kien-thuc/cach-trich-dan-tai-lieu-tieng-trung-theo-apa',
@@ -38,7 +38,7 @@ const articles: ArticleItem[] = [
   {
     href: '/kien-thuc/cach-ghi-tai-lieu-tham-khao-tieng-trung-trong-luan-van-tieng-viet',
     title: 'Cách ghi tài liệu tham khảo tiếng Trung trong luận văn tiếng Việt',
-    description: 'Hướng dẫn giữ chữ Hán, chọn phiên âm Hán Việt hay Pinyin, dịch tiêu đề và cách sắp xếp danh mục tài liệu chuẩn mực.',
+    description: 'Cách đối chiếu hướng dẫn của trường khi ghi chữ Hán, phiên âm, dịch tiêu đề và sắp xếp tài liệu tham khảo.',
     category: 'citation',
     categoryLabel: 'DANH MỤC THAM KHẢO',
     readTime: '10 phút đọc'
@@ -94,7 +94,7 @@ const articles: ArticleItem[] = [
   {
     href: '/kien-thuc/cach-xu-ly-tung-cau-bi-c-checker-danh-dau',
     title: 'Cách xử lý từng câu bị C-checker đánh dấu',
-    description: 'Cách chọn giữa giữ nguyên, bổ sung nguồn, paraphrase hoặc loại bỏ sau khi mở câu và nguồn đối chiếu.',
+    description: 'Hiểu thanh điểm và token tô sáng trong báo cáo, sau đó kiểm tra nguồn và chọn cách xử lý phù hợp cho từng câu.',
     category: 'method',
     categoryLabel: 'PHƯƠNG PHÁP VIẾT',
     readTime: '8 phút đọc'
@@ -109,16 +109,16 @@ const articles: ArticleItem[] = [
   },
   {
     href: '/kien-thuc/nhung-phan-nao-trong-luan-van-thuong-bi-bao-trung',
-    title: 'Những phần nào trong luận văn thường bị báo trùng?',
-    description: 'Cách đọc tương đồng ở tổng quan, định nghĩa, phương pháp, phụ lục, tài liệu tham khảo và phần kết quả.',
+    title: 'Vì sao một số phần luận văn có thể có nhiều đoạn tương đồng?',
+    description: 'Các yếu tố có thể tạo tương đồng trong tổng quan, định nghĩa, phương pháp, phụ lục và tài liệu tham khảo.',
     category: 'standards',
     categoryLabel: 'QUY ĐỊNH HỌC THUẬT',
     readTime: '10 phút đọc'
   },
   {
     href: '/kien-thuc/xu-huong-nghien-cuu-ngon-ngu-van-hoa-trung-quoc',
-    title: 'Xu hướng nghiên cứu ngôn ngữ và văn hóa Trung Quốc',
-    description: 'Các hướng nghiên cứu nổi bật về khối liệu, AI, nhân văn số, mạng xã hội và ứng dụng xuyên ngành.',
+    title: 'Gợi ý đề tài nghiên cứu ngôn ngữ và văn hóa Trung Quốc',
+    description: 'Ví dụ câu hỏi, nguồn dữ liệu và cách thu hẹp đề tài cho khối liệu, AI, Hán học số và bối cảnh Việt Nam.',
     category: 'linguistics',
     categoryLabel: 'NGÔN NGỮ & KHỐI LIỆU',
     readTime: '13 phút đọc'
@@ -133,16 +133,16 @@ const articles: ArticleItem[] = [
   },
   {
     href: '/kien-thuc/vi-sao-kiem-tra-dao-van-tieng-trung-kho-hon',
-    title: 'Vì sao kiểm tra đạo văn tiếng Trung khó hơn?',
-    description: 'So sánh tiếng Trung với tiếng Anh, tiếng Việt qua ranh giới từ, hệ chữ, cấu trúc câu và dữ liệu đối chiếu.',
+    title: 'Đặc thù ngôn ngữ tiếng Trung khi đối chiếu văn bản',
+    description: 'Ranh giới từ, ngữ cảnh, giản thể/phồn thể và cụm cố định ảnh hưởng thế nào đến các phép so khớp văn bản.',
     category: 'linguistics',
     categoryLabel: 'NGÔN NGỮ & KHỐI LIỆU',
     readTime: '11 phút đọc'
   },
   {
     href: '/kien-thuc/bao-nhieu-phan-tram-trung-lap-thi-yen-tam',
-    title: 'Bao nhiêu % trùng lặp thì có thể yên tâm?',
-    description: 'Các mốc tỷ lệ thường gặp, lý do không có một ngưỡng chung và quy trình đánh giá bài viết trước khi nộp.',
+    title: 'Cách đánh giá điểm tương đồng trước khi nộp bài',
+    description: 'Cách dùng quy định của nơi nhận bài, nguồn đối chiếu và ngữ cảnh để rà soát điểm tương đồng.',
     category: 'standards',
     categoryLabel: 'QUY ĐỊNH HỌC THUẬT',
     readTime: '8 phút đọc'
@@ -158,15 +158,15 @@ const articles: ArticleItem[] = [
   {
     href: '/kien-thuc/lcs-ngram-semantic-similarity',
     title: 'LCS, N-gram và Semantic Similarity trong C-checker',
-    description: 'Tìm hiểu bốn chỉ số C-checker sử dụng, công thức tính điểm và cơ chế đối soát sâu văn bản tiếng Trung.',
+    description: 'Tìm hiểu bốn chỉ số C-checker sử dụng, cách tính điểm Final và giới hạn khi đối chiếu văn bản tiếng Trung.',
     category: 'linguistics',
     categoryLabel: 'NGÔN NGỮ & KHỐI LIỆU',
     readTime: '10 phút đọc'
   },
   {
     href: '/kien-thuc/kho-khan-kiem-tra-dao-van-tieng-trung',
-    title: 'Vì sao kiểm tra tài liệu tiếng Trung gặp nhiều trở ngại?',
-    description: 'Khả năng tiếp cận kho học thuật, đặc điểm chữ Hán, nguồn dữ liệu đóng và vai trò phù hợp của C-checker.',
+    title: 'Chọn công cụ đối chiếu tiếng Trung: dữ liệu, truy cập và bảo mật',
+    description: 'So sánh phạm vi kho dữ liệu, quyền sử dụng và cách bảo vệ bản thảo; không một dịch vụ nào có toàn bộ nguồn học thuật.',
     category: 'linguistics',
     categoryLabel: 'NGÔN NGỮ & KHỐI LIỆU',
     readTime: '10 phút đọc'

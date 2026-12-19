@@ -44,21 +44,21 @@ function sanitizeHighlighted(html: string): string {
 
 const VERDICT_CONFIG = {
   HIGH: {
-    label: 'CAO — Nguy cơ đạo văn cao',
+    label: 'CAO — Điểm tương đồng cao, cần kiểm tra nguồn',
     color: 'var(--c-red)',
     bg: 'rgba(224, 87, 87, 0.10)',
     border: 'rgba(224, 87, 87, 0.40)',
     icon: '🔴',
   },
   MEDIUM: {
-    label: 'TRUNG BÌNH — Có dấu hiệu nghi ngờ',
+    label: 'TRUNG BÌNH — Có kết quả cần xem lại',
     color: '#e8a838',
     bg: 'rgba(232, 168, 56, 0.10)',
     border: 'rgba(232, 168, 56, 0.40)',
     icon: '🟡',
   },
   LOW: {
-    label: 'THẤP — Không phát hiện đạo văn rõ ràng',
+    label: 'THẤP — Không tìm thấy ứng viên vượt ngưỡng',
     color: 'var(--c-green)',
     bg: 'rgba(68, 201, 138, 0.10)',
     border: 'rgba(68, 201, 138, 0.40)',
@@ -108,7 +108,7 @@ export function AnalysisResults({ result, fileName, onReset }: AnalysisResultsPr
           : 0;
       })();
 
-  // Logic cảnh báo nguy cơ đạo văn chuẩn hóa theo % trùng lặp toàn bài (avgScore)
+  // Nhãn mức điểm kỹ thuật dựa trên điểm trung bình từng câu và điểm cao nhất.
   const calculatedVerdict = (() => {
     if (avgScore >= 0.20 || (avgScore >= 0.15 && (result.max_score ?? 0) > 0.70)) return 'HIGH';
     if (avgScore >= 0.10 || (result.max_score ?? 0) >= 0.50) return 'MEDIUM';
@@ -151,14 +151,14 @@ export function AnalysisResults({ result, fileName, onReset }: AnalysisResultsPr
       >
         <div className="c-verdict-icon">{vc.icon}</div>
         <div>
-          <div className="c-verdict-label">Kết luận kiểm tra</div>
+          <div className="c-verdict-label">Mức cảnh báo kỹ thuật</div>
           <div className="c-verdict-text">{vc.label}</div>
         </div>
         <div className="c-verdict-score">
           <div className="c-verdict-score-num" style={{ color: vc.color }}>
             {(avgScore * 100).toFixed(1)}%
           </div>
-          <div className="c-verdict-score-label">Trùng lặp cả bài</div>
+          <div className="c-verdict-score-label">Điểm trung bình toàn bài</div>
         </div>
       </div>
 
@@ -249,7 +249,7 @@ export function AnalysisResults({ result, fileName, onReset }: AnalysisResultsPr
       {result.report_items.length === 0 ? (
         <div className="c-no-matches">
           <div className="c-no-matches-icon">✅</div>
-          <h3>Không phát hiện đạo văn</h3>
+          <h3>Không tìm thấy nguồn vượt ngưỡng</h3>
           <p>Không tìm thấy nguồn nào có nội dung tương đồng đáng kể.</p>
         </div>
       ) : null}
@@ -265,7 +265,7 @@ export function AnalysisResults({ result, fileName, onReset }: AnalysisResultsPr
       {SHOW_DETAILED_SOURCES && resultView === 'sources' && (result.report_items.length === 0 ? (
         <div className="c-no-matches">
           <div className="c-no-matches-icon">✅</div>
-          <h3>Không phát hiện đạo văn</h3>
+          <h3>Không tìm thấy nguồn vượt ngưỡng</h3>
           <p>Không tìm thấy nguồn nào có nội dung tương đồng đáng kể.</p>
         </div>
       ) : (

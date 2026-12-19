@@ -17,7 +17,7 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
           <div className="c-modal-article">
             <h2>📖 Hướng dẫn sử dụng hệ thống C-checker</h2>
             <p className="c-modal-lead">
-              C-checker là công cụ hỗ trợ rà soát tính nguyên bản và phát hiện trùng lặp văn bản tiếng Trung hàng đầu tại Việt Nam. Dưới đây là hướng dẫn chi tiết từng bước sử dụng hệ thống.
+              C-checker hỗ trợ rà soát mức độ tương đồng trong văn bản tiếng Trung và tìm một số nguồn công khai để người dùng kiểm tra.
             </p>
 
             <h3>1. Chế độ kiểm tra dùng thử (Khách)</h3>
@@ -31,15 +31,15 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
             <ul>
               <li>Nhấp nút <strong>"Đăng nhập Google"</strong> ở góc trên bên phải màn hình.</li>
               <li>Hỗ trợ tải tệp tin tài liệu trực tiếp: <code>.docx</code>, <code>.pdf</code>, <code>.txt</code>.</li>
-              <li>Không giới hạn số lần kiểm tra và được lưu trữ tự động vào **Bảng Lịch sử**.</li>
+              <li>Các lượt kiểm tra của tài khoản được lưu trong Bảng Lịch sử để bạn xem lại; áp dụng giới hạn sử dụng hiện hành của dịch vụ.</li>
             </ul>
 
             <h3>3. Đọc và hiểu kết quả báo cáo</h3>
             <ul>
-              <li><strong>Mức độ trùng lặp (%):</strong> Tỷ lệ phần trăm các câu trong văn bản có khả năng sao chép cao.</li>
-              <li><strong>MiniLM Semantic (AI Ngữ nghĩa):</strong> Phát hiện các đoạn văn được viết lại (paraphrase) hoặc thay đổi từ đồng nghĩa.</li>
-              <li><strong>LCS & N-gram:</strong> Phát hiện các chuỗi từ trùng lặp nguyên bản liên tiếp.</li>
-              <li><strong>Nguồn so khớp:</strong> Hiển thị đường dẫn (URL) và trích đoạn nguồn đối chiếu trên Internet.</li>
+              <li><strong>Điểm tương đồng toàn bài (%):</strong> Điểm trung bình của điểm cao nhất trên từng câu; không phải phần trăm số chữ đã sao chép hay số câu bị sao chép.</li>
+              <li><strong>MiniLM Semantic:</strong> Ước lượng độ gần về ngữ nghĩa giữa câu và một số nguồn ứng viên.</li>
+              <li><strong>LCS & N-gram:</strong> So sánh thứ tự token, các cụm hai/ba token và chuỗi token liên tiếp.</li>
+              <li><strong>Nguồn so khớp:</strong> Hiển thị một số trang công khai tìm được và tải được tại thời điểm kiểm tra.</li>
             </ul>
 
             <h3>4. Tính năng chạy ngầm & Quản lý lịch sử</h3>
@@ -53,7 +53,7 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
         return (
           <div className="c-modal-article">
             <h2>🔒 Chính sách bảo mật (Privacy Policy)</h2>
-            <p className="c-modal-subtext">Cập nhật lần cuối: Tháng 8, 2026</p>
+            <p className="c-modal-subtext">Cập nhật lần cuối: Tháng 12, 2026</p>
 
             <p>
               Chào mừng bạn đến với <strong>C-checker</strong> (`https://www.c-checker.io.vn`). Chính sách này mô tả cách dịch vụ xử lý thông tin tài khoản và tài liệu của người dùng.
@@ -61,16 +61,15 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
 
             <h3>1. Thu thập dữ liệu và Văn bản kiểm tra</h3>
             <ul>
-              <li><strong>Văn bản nhập tay / Tệp tin tải lên:</strong> Dữ liệu văn bản tiếng Trung của bạn chỉ được sử dụng cho mục đích phân tích tính nguyên bản và đối chiếu trùng lặp. Chúng tôi **không** bán, công khai hoặc chia sẻ văn bản của bạn cho bất kỳ bên thứ ba nào.</li>
+              <li><strong>Lượt thử mới của khách (tối đa 300 ký tự):</strong> Văn bản được xử lý tạm trong bộ nhớ máy chủ; nội dung và các câu đối chiếu không được ghi vào cơ sở dữ liệu. Một số thông tin tác vụ như tên tệp, thời gian và trạng thái có thể được lưu; kết quả khách chỉ khả dụng trong bộ nhớ của tiến trình đang xử lý. Một số lượt thử trước thay đổi này có thể đã lưu câu đối chiếu.</li>
+              <li><strong>Tài khoản đã đăng nhập:</strong> Văn bản gốc và báo cáo đối chiếu được lưu trong lịch sử tài khoản để bạn xem lại và có thể xóa từng lượt kiểm tra. Khi tìm nguồn công khai, hệ thống gửi cụm từ trích từ văn bản đến dịch vụ tìm kiếm web.</li>
               <li><strong>Thông tin tài khoản:</strong> Khi đăng nhập bằng Google, chúng tôi thu thập tên hiển thị và email đại diện để quản lý lịch sử kiểm tra cá nhân của bạn.</li>
             </ul>
 
             <h3>2. Quảng cáo Google AdSense & Cookies của bên thứ ba</h3>
             <ul>
-              <li>Website này sử dụng dịch vụ quảng cáo **Google AdSense**.</li>
-              <li>Google và các đối tác bên thứ ba sử dụng **Cookies (bao gồm DART cookie)** để phục vụ quảng cáo dựa trên các lượt truy cập trước đó của bạn vào website này hoặc các website khác trên Internet.</li>
-              <li>Người dùng có thể từ chối sử dụng DART cookie bằng cách truy cập <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Chính sách bảo mật quảng cáo của Google</a>.</li>
-              <li>Bạn cũng có thể quản lý hoặc tắt quảng cáo cá nhân hóa tại trang <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
+              <li>C-checker hiện chưa hiển thị quảng cáo AdSense. Nếu quảng cáo được bật sau khi Google phê duyệt, Google và đối tác có thể dùng cookie hoặc công nghệ tương tự theo cài đặt của bạn và quy định áp dụng.</li>
+              <li>Tìm hiểu cách Google sử dụng dữ liệu quảng cáo trong <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Chính sách về quảng cáo và quyền riêng tư</a>, hoặc quản lý tùy chọn tại <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Trung tâm quảng cáo của Google</a>.</li>
             </ul>
 
             <h3>3. Bảo mật dữ liệu</h3>
@@ -107,7 +106,7 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
 
             <h3>3. Quyền sở hữu trí tuệ</h3>
             <p>
-              Bạn giữ nguyên 100% quyền sở hữu trí tuệ đối với văn bản và tài liệu mà bạn đăng tải lên C-checker. C-checker không tuyên bố bất kỳ quyền sở hữu nào đối với bài viết của bạn.
+              Bạn giữ các quyền đối với văn bản và tài liệu theo quy định áp dụng. Việc sử dụng C-checker không chuyển quyền sở hữu nội dung của bạn cho C-checker.
             </p>
 
             <h3>4. Miễn trừ trách nhiệm</h3>
@@ -123,19 +122,19 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
             <h2>ℹ️ Giới thiệu dự án C-checker</h2>
             
             <p className="c-modal-lead">
-              <strong>C-checker</strong> là một trong những công cụ tiên phong tại Việt Nam hỗ trợ phát hiện trùng lặp và tìm nguồn tham khảo trong văn bản tiếng Trung dành cho sinh viên, giảng viên và nhà nghiên cứu.
+              <strong>C-checker</strong> là công cụ hỗ trợ tìm nguồn công khai và rà soát mức độ tương đồng trong văn bản tiếng Trung.
             </p>
 
             <h3>Sứ mệnh của chúng tôi</h3>
             <p>
-              Việc rà soát luận văn và tài liệu tiếng Trung thường gặp nhiều khó khăn do đặc thù ngôn ngữ tượng hình. C-checker ra đời với sứ mệnh cung cấp một công cụ kiểm tra miễn phí, chính xác, tốc độ cao, giúp nâng cao chất lượng học thuật và tính trung thực trong nghiên cứu.
+              Tiếng Trung không dùng khoảng trắng để phân tách từ như một số ngôn ngữ viết bằng chữ cái Latin. C-checker kết hợp một số phép so khớp chuỗi với mô hình ngữ nghĩa đa ngữ để hỗ trợ người viết kiểm tra nguồn và xem lại các đoạn có điểm tương đồng.
             </p>
 
             <h3>Công nghệ cốt lõi</h3>
             <ul>
-              <li><strong>MiniLM Semantic AI:</strong> Phân tích ngữ cảnh câu bằng mạng nơ-ron học sâu để phát hiện sửa từ, thay đổi cấu trúc câu.</li>
+              <li><strong>MiniLM Semantic:</strong> Tạo biểu diễn vector để ước lượng độ gần ngữ nghĩa; điểm số có thể bỏ sót hoặc đánh dấu nhầm.</li>
               <li><strong>Thuật toán LCS (Longest Common Subsequence):</strong> Tìm chuỗi con chung dài nhất giữa hai đoạn văn.</li>
-              <li><strong>So khớp N-gram & Tìm kiếm Web DDGS:</strong> Tìm kiếm và truy vấn các nguồn đối chiếu thời gian thực trên kho dữ liệu Internet.</li>
+              <li><strong>N-gram & tìm kiếm web:</strong> So sánh bigram/trigram và truy vấn một số trang web công khai; kết quả không bao phủ toàn bộ Internet.</li>
             </ul>
           </div>
         );
@@ -153,7 +152,7 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
                 <div className="c-contact-icon">✉️</div>
                 <div className="c-contact-detail">
                   <strong>Email hỗ trợ chính:</strong>
-                  <a href="mailto:nguyenphuclong.work@gmail.com">nguyenphuclong.work@gmail.com</a>
+                  <a href="mailto:longnp@c-checker.io.vn">longnp@c-checker.io.vn</a>
                 </div>
               </div>
               <div className="c-contact-card">

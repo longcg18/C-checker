@@ -30,6 +30,7 @@ export default defineConfig({
     },
   },
   build: {
-    emptyOutDir: false,
+    // Remove obsolete hashed bundles so deployments only expose current assets.
+    emptyOutDir: true,
   },
 })

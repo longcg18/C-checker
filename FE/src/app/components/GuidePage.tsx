@@ -25,7 +25,7 @@ export function GuidePage({ onBack }: GuidePageProps) {
           </div>
           <h1 className="c-page-title">Cẩm nang hướng dẫn sử dụng C-checker</h1>
           <p className="c-page-subtitle">
-            Quy trình 4 giai đoạn từ thao tác nhập liệu, theo dõi phân tích ngữ nghĩa đến cách giải mã và xử lý từng chỉ số trong báo cáo đối soát.
+            Hướng dẫn nhập văn bản, tải tệp được hỗ trợ, đọc điểm theo câu và xem lại báo cáo trong lịch sử tài khoản.
           </p>
 
           <div style={{ marginTop: 18 }}>
@@ -45,7 +45,7 @@ export function GuidePage({ onBack }: GuidePageProps) {
                 textDecoration: 'none'
               }}
             >
-              <span>🧭 Xem bài hướng dẫn trực quan (Kèm hình ảnh UI &amp; Minh họa tương tác) →</span>
+                  <span>🧭 Xem bài hướng dẫn trực quan kèm hình ảnh →</span>
             </a>
           </div>
         </header>
@@ -79,15 +79,15 @@ export function GuidePage({ onBack }: GuidePageProps) {
                   <span className="c-guide-index">GIAI ĐOẠN II</span>
                   <span className="c-guide-step-tag">TÀI KHOẢN GOOGLE</span>
                 </div>
-                <h2 className="c-guide-step-title">Khai phóng tính năng tải tệp toàn diện</h2>
+                <h2 className="c-guide-step-title">Tải tệp và xem báo cáo lịch sử</h2>
                 <p className="c-guide-step-desc">
-                  Áp dụng cho các công trình nghiên cứu quy mô lớn như khóa luận tốt nghiệp cử nhân, luận văn thạc sĩ hoặc bản thảo bài báo khoa học dài kỳ.
+                  Dùng tài khoản để tải tài liệu và xem lại báo cáo trong lịch sử theo giới hạn hiện hành của dịch vụ.
                 </p>
                 <ul className="c-guide-list">
                   <li>Nhấn nút <strong>"Đăng nhập"</strong> ở góc trên bên phải màn hình để liên kết nhanh qua tài khoản Google.</li>
                   <li>Chuyển sang tab <strong>"Tải tệp văn bản"</strong> để nạp các tệp định dạng <code>.docx</code>, <code>.pdf</code> hoặc <code>.txt</code>.</li>
-                  <li>Hệ thống tự động trích xuất toàn bộ văn bản chữ Hán từ tài liệu, loại bỏ các ký tự rác và định dạng thừa.</li>
-                  <li>Toàn bộ kết quả phân tích sẽ được lưu trữ an toàn trong <strong>Bảng Lịch sử Khảo duyệt</strong> cá nhân của bạn.</li>
+                  <li>Hệ thống trích xuất văn bản từ tệp được hỗ trợ; bố cục, bảng và nội dung quét có thể không được nhận dạng đầy đủ.</li>
+                  <li>Báo cáo của lượt đăng nhập được lưu trong <strong>Bảng Lịch sử</strong> để bạn xem lại và có thể xóa.</li>
                 </ul>
               </div>
             </section>
@@ -101,7 +101,7 @@ export function GuidePage({ onBack }: GuidePageProps) {
                 </div>
                 <h2 className="c-guide-step-title">Theo dõi tiến trình phân tích ngầm</h2>
                 <p className="c-guide-step-desc">
-                  Mô hình MiniLM xử lý sâu từng câu học thuật. Bạn không cần giữ màn hình chờ đợi mà có thể tiếp tục thực hiện các công việc khác.
+                  Hệ thống xử lý văn bản theo từng câu và cập nhật tiến trình. Bạn có thể thu nhỏ trang trong lúc lượt kiểm tra đang chạy.
                 </p>
                 <ul className="c-guide-list">
                   <li>Có thể thu nhỏ màn hình tiến trình bằng nút <strong>"Thu nhỏ"</strong> để trở về trang chủ soạn thảo tiếp các văn bản khác.</li>
@@ -120,13 +120,13 @@ export function GuidePage({ onBack }: GuidePageProps) {
                 </div>
                 <h2 className="c-guide-step-title">Giải mã báo cáo &amp; Phương pháp hiệu đính</h2>
                 <p className="c-guide-step-desc">
-                  Báo cáo của C-checker phân loại văn bản theo 3 cấp độ màu sắc trực quan:
+                  Màu trên thẻ nguồn phản ánh điểm Final của ứng viên; kết luận toàn bài được tính riêng từ điểm trung bình từng câu và điểm cao nhất:
                 </p>
                 <ul className="c-guide-list">
-                  <li><strong>Màu đỏ (Trùng lặp cao &gt; 70%):</strong> Khả năng cao là câu sao chép nguyên văn hoặc trùng khớp cấu trúc lớn. Cần bổ sung ngoặc kép trích dẫn hoặc viết lại.</li>
-                  <li><strong>Màu vàng (Tương đồng ngữ nghĩa 40% – 70%):</strong> Câu diễn giải lại nhưng ý tưởng hoặc từ ngữ còn bám sát văn bản gốc. Cần kiểm tra lại nguồn tham khảo.</li>
-                  <li><strong>Màu xanh lá / Không màu (&lt; 40%):</strong> Đoạn văn mang tính độc lập và nguyên bản cao.</li>
-                  <li>Nhấp chuột trực tiếp vào từng câu có màu để đối chiếu song song câu của bạn với văn bản nguồn được tìm thấy trên không gian mạng.</li>
+                  <li><strong>Màu đỏ (Final từ 70%):</strong> Điểm tổng hợp giữa các phép đo cao; mở nguồn và kiểm tra câu chữ, ngữ cảnh, trích dẫn. Điểm này không tự chứng minh sao chép.</li>
+                  <li><strong>Màu vàng (Final từ 45% đến dưới 70%):</strong> Có một số tín hiệu giống nhau cần xem lại. Đây không phải nhãn riêng của phép đo ngữ nghĩa.</li>
+                  <li><strong>Màu xanh lá (Final dưới 45%):</strong> Điểm của ứng viên thấp hơn; không có nghĩa văn bản chắc chắn nguyên bản hoặc mọi nguồn đã được tìm thấy.</li>
+                  <li>Kết luận toàn bài còn dựa trên điểm trung bình từng câu và điểm cao nhất; nhấp vào kết quả để mở trang nguồn và tự kiểm tra.</li>
                 </ul>
               </div>
             </section>
@@ -139,7 +139,7 @@ export function GuidePage({ onBack }: GuidePageProps) {
               <strong>Lời khuyên học thuật:</strong> Sau khi kiểm tra bằng C-checker, bạn nên đối chiếu lại với 
               <a href="/kien-thuc/checklist-kiem-tra-luan-van-tieng-trung-truoc-khi-nop" style={{ color: 'var(--c-accent)', fontWeight: 600, marginLeft: 6 }}>
                 Checklist kiểm tra luận văn tiếng Trung trước khi nộp
-              </a> để đảm bảo thống nhất hệ chữ Giản/Phồn và hoàn thiện danh mục tài liệu tham khảo theo chuẩn APA 7.
+              </a> để kiểm tra tính nhất quán của văn bản và hoàn thiện danh mục tài liệu tham khảo theo quy định nơi nộp bài.
             </div>
           </section>
         </div>

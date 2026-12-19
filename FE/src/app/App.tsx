@@ -64,10 +64,10 @@ type ViewMode = 'workspace' | 'progress' | 'result' | 'error';
 
 const SITE_URL = 'https://www.c-checker.io.vn';
 
-const PAGE_META: Record<string, { title: string; description: string }> = {
+export const PAGE_META: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'C-checker — Kiểm tra đạo văn tiếng Trung',
-    description: 'C-checker giúp phát hiện trùng lặp và nguồn tham khảo trong văn bản tiếng Trung bằng so khớp ngữ nghĩa, LCS và N-gram.',
+    title: 'C-checker — Đối chiếu văn bản tiếng Trung',
+    description: 'C-checker đối chiếu văn bản tiếng Trung bằng so khớp chuỗi và ngữ nghĩa, rồi hiển thị các đoạn tương đồng để người dùng tự xem lại nguồn và ngữ cảnh.',
   },
   '/guide': {
     title: 'Hướng dẫn sử dụng C-checker',
@@ -95,27 +95,27 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   },
   '/kien-thuc/huong-dan-su-dung-c-checker-co-hinh-anh': {
     title: 'Hướng dẫn sử dụng C-checker có hình ảnh & minh họa tương tác',
-    description: 'Cẩm nang thực hành kiểm tra đạo văn tiếng Trung từng bước với hình ảnh giao diện thực tế, minh họa tương tác và hướng dẫn đọc báo cáo đối soát.',
+    description: 'Cẩm nang thực hành đối chiếu văn bản tiếng Trung từng bước, với hình ảnh giao diện và hướng dẫn đọc báo cáo tương đồng.',
   },
   '/kien-thuc/bao-nhieu-phan-tram-trung-lap-thi-yen-tam': {
-    title: 'Bao nhiêu % trùng lặp thì có thể yên tâm? — C-checker',
-    description: 'Tìm hiểu các mốc tỷ lệ trùng lặp tham khảo, cách đọc vị trí trùng và quy trình đánh giá bài viết trước khi nộp.',
+    title: 'Cách đánh giá điểm tương đồng trước khi nộp bài — C-checker',
+    description: 'Cách dùng quy định của nơi nhận bài, nguồn đối chiếu và ngữ cảnh để rà soát điểm tương đồng; không có tỷ lệ an toàn áp dụng cho mọi tài liệu.',
   },
   '/kien-thuc/xu-huong-nghien-cuu-ngon-ngu-van-hoa-trung-quoc': {
-    title: 'Xu hướng nghiên cứu ngôn ngữ và văn hóa Trung Quốc — C-checker',
-    description: 'Khám phá các hướng nghiên cứu về khối liệu tiếng Trung, AI, nhân văn số, diễn ngôn mạng xã hội và ứng dụng xuyên ngành.',
+    title: 'Gợi ý đề tài nghiên cứu ngôn ngữ và văn hóa Trung Quốc — C-checker',
+    description: 'Ví dụ câu hỏi, nguồn dữ liệu và cách thu hẹp đề tài cho khối liệu, AI, Hán học số và diễn ngôn mạng.',
   },
   '/kien-thuc/vi-sao-kiem-tra-dao-van-tieng-trung-kho-hon': {
-    title: 'Vì sao kiểm tra đạo văn tiếng Trung khó hơn? — C-checker',
-    description: 'So sánh những khó khăn khi kiểm tra tiếng Trung với tiếng Anh, tiếng Việt về tách từ, hệ chữ, ngữ nghĩa và nguồn dữ liệu.',
+    title: 'Đặc thù ngôn ngữ tiếng Trung khi đối chiếu văn bản — C-checker',
+    description: 'Ranh giới từ, ngữ cảnh, giản thể/phồn thể và cụm cố định ảnh hưởng thế nào đến các phép so khớp văn bản.',
   },
   '/kien-thuc/dao-van-vo-y-va-co-y': {
     title: 'Phân biệt đạo văn vô ý và cố ý — C-checker',
     description: 'Hiểu sự khác nhau giữa đạo văn vô ý và cố ý, các tình huống thường gặp và cách phòng tránh sai sót trích dẫn.',
   },
   '/kien-thuc/nhung-phan-nao-trong-luan-van-thuong-bi-bao-trung': {
-    title: 'Những phần nào trong luận văn thường bị báo trùng? — C-checker',
-    description: 'Tìm hiểu vì sao tổng quan, định nghĩa, phương pháp, phụ lục và tài liệu tham khảo thường tạo nội dung tương đồng.',
+    title: 'Vì sao một số phần luận văn có thể có nhiều đoạn tương đồng? — C-checker',
+    description: 'Các yếu tố có thể tạo tương đồng trong tổng quan, định nghĩa, phương pháp, phụ lục và tài liệu tham khảo.',
   },
   '/kien-thuc/ty-le-tuong-dong-va-dao-van-khac-nhau-nhu-the-nao': {
     title: 'Tỷ lệ tương đồng và đạo văn khác nhau thế nào? — C-checker',
@@ -123,7 +123,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   },
   '/kien-thuc/cach-xu-ly-tung-cau-bi-c-checker-danh-dau': {
     title: 'Cách xử lý từng câu bị C-checker đánh dấu',
-    description: 'Hướng dẫn giữ nguyên, bổ sung trích dẫn, paraphrase hoặc loại bỏ từng câu sau khi kiểm tra nguồn đối chiếu.',
+    description: 'Hiểu thanh điểm và token tô sáng trong báo cáo, sau đó kiểm tra nguồn và chọn cách xử lý phù hợp cho từng câu.',
   },
   '/kien-thuc/checklist-kiem-tra-luan-van-tieng-trung-truoc-khi-nop': {
     title: 'Checklist luận văn tiếng Trung trước khi nộp — C-checker',
@@ -150,12 +150,12 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
     description: 'Giải thích cách C-checker kết hợp LCS, N-gram, MiniLM Semantic và Contiguous để tìm nguồn tương đồng tiếng Trung.',
   },
   '/kien-thuc/kho-khan-kiem-tra-dao-van-tieng-trung': {
-    title: 'Vì sao kiểm tra tài liệu tiếng Trung khó? — C-checker',
-    description: 'Những trở ngại về kho dữ liệu, quyền truy cập, token hóa và cách đánh giá tỷ lệ tương đồng trong tài liệu tiếng Trung.',
+    title: 'Chọn công cụ đối chiếu tiếng Trung: dữ liệu, truy cập và bảo mật — C-checker',
+    description: 'So sánh phạm vi kho dữ liệu, quyền sử dụng và cách bảo vệ bản thảo; không một dịch vụ nào có toàn bộ nguồn học thuật.',
   },
   '/kien-thuc/cach-giam-ty-le-trung-lap-ma-khong-lam-sai-y': {
-    title: 'Cách giảm tỷ lệ trùng lặp mà không làm sai ý — C-checker',
-    description: 'Quy trình 4 bước xử lý đoạn văn bị trùng lặp, kỹ thuật biến đổi câu tiếng Trung học thuật an toàn và cạm bẫy lách máy cần tránh.',
+    title: 'Cách xử lý văn bản bị đánh dấu tương đồng có trách nhiệm — C-checker',
+    description: 'Cách mở nguồn, kiểm tra trích dẫn và sửa văn bản theo quy định học thuật thay vì chỉ tìm cách hạ điểm.',
   },
   '/kien-thuc/cach-trich-dan-tai-lieu-tieng-trung-theo-apa': {
     title: 'Cách trích dẫn tài liệu tiếng Trung theo APA — C-checker',
@@ -163,7 +163,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   },
   '/kien-thuc/cach-ghi-tai-lieu-tham-khao-tieng-trung-trong-luan-van-tieng-viet': {
     title: 'Cách ghi tài liệu tham khảo tiếng Trung trong luận văn tiếng Việt — C-checker',
-    description: 'Hướng dẫn giữ chữ Hán, chọn phiên âm Hán Việt hay Pinyin, dịch tiêu đề và cách sắp xếp danh mục tài liệu tham khảo tiếng Trung.',
+    description: 'Cách đối chiếu hướng dẫn của trường khi ghi chữ Hán, phiên âm, dịch tiêu đề và sắp xếp tài liệu tham khảo tiếng Trung.',
   },
   '/kien-thuc/khi-nao-can-dat-ngoac-kep-khi-nao-chi-can-dan-nguon': {
     title: 'Khi nào cần đặt ngoặc kép và khi nào chỉ cần dẫn nguồn? — C-checker',
@@ -325,7 +325,7 @@ export default function App() {
           setToast({
             id: String(Date.now()),
             type: 'success',
-            title: 'Hoàn tất kiểm tra đạo văn',
+            title: 'Hoàn tất đối chiếu văn bản',
             desc: `Tài liệu "${completedFileName}" đã phân tích xong.`,
             result: { ...result, job_id: jobId }
           });
@@ -600,13 +600,13 @@ export default function App() {
               <div className="c-workspace-hero">
                 <div className="c-hero-kicker">
                   <span className="c-hero-seal-symbol">考证</span>
-                  <span className="c-hero-kicker-text">ĐỐI SOÁT VĂN BẢN TIẾNG TRUNG · THẨM ĐỊNH HỌC THUẬT</span>
+                  <span className="c-hero-kicker-text">ĐỐI CHIẾU VĂN BẢN TIẾNG TRUNG</span>
                 </div>
                 <h1 className="c-workspace-headline">
-                  Khảo chứng tính nguyên bản &amp; đối soát trùng lặp văn bản tiếng Trung
+                  Đối chiếu văn bản tiếng Trung và xem lại các đoạn tương đồng
                 </h1>
                 <p className="c-workspace-lead">
-                  Hệ thống AI chuyên biệt cho chữ Hán, tích hợp mô hình ngữ nghĩa <strong>MiniLM</strong> và thuật toán đối chiếu chuỗi kép <strong>LCS &amp; N-gram</strong> phục vụ giảng viên, sinh viên và các nhà nghiên cứu.
+                  C-checker kết hợp so khớp ngữ nghĩa <strong>MiniLM</strong> với các phép đối chiếu chuỗi <strong>LCS</strong> và <strong>N-gram</strong>. Kết quả hỗ trợ rà soát; cần xem từng đoạn cùng nguồn và ngữ cảnh trước khi đưa ra nhận định.
                 </p>
               </div>
 
@@ -723,7 +723,7 @@ export default function App() {
             </div>
             <div>
               <div className="c-logo-title">C-checker</div>
-              <div className="c-logo-sub">Khảo chứng văn bản tiếng Trung</div>
+              <div className="c-logo-sub">Đối chiếu văn bản tiếng Trung</div>
             </div>
           </Link>
 

@@ -16,7 +16,7 @@ export function LimitationsArticle() {
           <p className="c-page-subtitle">
             Vì sao một công cụ tìm kiếm tương đồng có thể bỏ sót nguồn hoặc cảnh báo nhầm, và người dùng nên kiểm chứng kết quả như thế nào.
           </p>
-          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 01/09/2026 · 9 phút đọc</div>
+          <div className="c-article-byline">Ban biên tập C-checker · Cập nhật 19/12/2026 · 9 phút đọc</div>
         </header>
 
         <div className="c-page-content c-article-content">

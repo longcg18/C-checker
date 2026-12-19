@@ -40,7 +40,7 @@ export function TermsPage() {
                 <div className="c-about-tech-icon">🎓</div>
                 <h3>Học thuật & Nghiên cứu</h3>
                 <p>
-                  C-checker được xây dựng nhằm phục vụ mục đích giáo dục, học tập, nghiên cứu khoa học và nâng cao tính nguyên bản của các tác phẩm tiếng Trung.
+                  C-checker hỗ trợ người dùng đối chiếu văn bản tiếng Trung, xem một số nguồn công khai và tự rà soát trích dẫn trong bối cảnh học tập, nghiên cứu.
                 </p>
               </article>
               <article className="c-about-tech-card c-about-tech-card--purple">
@@ -68,10 +68,10 @@ export function TermsPage() {
             <h2 className="c-page-section-title">4. Quyền sở hữu trí tuệ</h2>
             <div className="c-about-mission">
               <p className="c-about-text">
-                <strong>Quyền sở hữu tài liệu của bạn:</strong> Bạn giữ nguyên 100% quyền tác giả và quyền sở hữu trí tuệ đối với các bài viết, bài luận và tài liệu bạn đưa vào kiểm tra. C-checker không bao giờ tuyên bố quyền sở hữu hay sử dụng thương mại tác phẩm của bạn.
+                <strong>Quyền đối với tài liệu của bạn:</strong> Việc gửi tài liệu để kiểm tra không chuyển quyền sở hữu tác phẩm cho C-checker. Dữ liệu được xử lý theo các mục đích và cách thức nêu trong <a href="/privacy">Chính sách bảo mật</a>; khi tìm nguồn công khai, cụm từ truy vấn có thể được gửi đến dịch vụ tìm kiếm bên ngoài.
               </p>
               <p className="c-about-text">
-                <strong>Tài sản trí tuệ của C-checker:</strong> Giao diện, logo, nhãn hiệu, thuật toán và mã nguồn của C-checker thuộc quyền sở hữu độc quyền của ban phát triển dự án C-checker.
+                <strong>Nội dung và thành phần của dịch vụ:</strong> Quyền đối với tên hiệu, nội dung, giao diện, mã nguồn và các thành phần của dịch vụ thuộc về chủ thể tương ứng và có thể chịu các giấy phép hoặc quyền của bên thứ ba.
               </p>
             </div>
           </section>
@@ -90,7 +90,7 @@ export function TermsPage() {
                 <div className="c-about-tech-icon">🔄</div>
                 <h3>Tính sẵn sàng của dịch vụ</h3>
                 <p>
-                  Chúng tôi nỗ lực duy trì hệ thống hoạt động ổn định 24/7. Tuy nhiên, dịch vụ có thể tạm dừng để bảo trì định kỳ hoặc nâng cấp thuật toán mà không cần thông báo trước.
+                  Dịch vụ có thể gián đoạn do bảo trì, sự cố mạng hoặc nhà cung cấp bên ngoài. C-checker không cam kết thời gian hoạt động liên tục; trạng thái xử lý và khả dụng của kết quả được mô tả trong hướng dẫn và Chính sách bảo mật.
                 </p>
               </article>
             </div>
